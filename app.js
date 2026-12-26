@@ -11,7 +11,7 @@ function errorText(error){const m=String(error?.message||'');if(/invalid login c
 async function run(button,fn){if(!db){notify('La base de données doit être configurée par le responsable de HelpNow.');return}if(button?.disabled)return;if(button)button.disabled=true;try{await fn()}catch(e){notify(errorText(e))}finally{if(button)button.disabled=false}}
 function check(result){if(result.error)throw result.error;return result.data}
 function addOption(select,value){const opt=node('option',value);opt.value=value;select.append(opt)}
-for(const [cat,emoji] of categories){addOption($('category'),cat);addOption($('proCategory'),cat);const b=node('button',emoji+' '+cat,'chip');b.type='button';b.onclick=()=>{$('category').value=$('category').value===cat?'':cat;loadProviders().catch(e=>notify(errorText(e)))};$('categories').append(b)}
+for(const [cat,emoji] of categories){addOption($('category'),cat);addOption($('proCategory'),cat);const b=node('button',emoji+' '+cat,'chip');b.type='button';b.onclick=()=>{$('category').value=$('category').value===cat?'':cat;scheduleSearch()};$('categories').append(b)}
 function authMode(next){mode=next;const signup=next==='signup';$('loginTab').classList.toggle('active',!signup);$('signupTab').classList.toggle('active',signup);$('nameField').hidden=$('roleField').hidden=!signup;$('name').required=signup;$('password').autocomplete=signup?'new-password':'current-password';$('authSubmit').textContent=signup?'Créer mon compte':'Se connecter';$('resetPassword').hidden=signup}
 $('loginTab').onclick=()=>authMode('login');$('signupTab').onclick=()=>authMode('signup');
 const redirectTo=location.origin+location.pathname;
@@ -20,23 +20,78 @@ $('resetPassword').onclick=()=>run($('resetPassword'),async()=>{if(!$('email').c
 $('recoveryForm').onsubmit=e=>{e.preventDefault();run(e.submitter,async()=>{check(await db.auth.updateUser({password:$('newPassword').value}));recovery=false;$('newPassword').value='';notify('Mot de passe mis à jour.');await refreshSession()})};
 $('signout').onclick=()=>run($('signout'),async()=>{check(await db.auth.signOut());notify('Déconnecté.');await refreshSession()});
 $('refresh').onclick=()=>run($('refresh'),refreshSession);
-$('searchForm').onsubmit=e=>{e.preventDefault();loadProviders().catch(err=>notify(errorText(err)))};
-$('category').onchange=()=>loadProviders().catch(err=>notify(errorText(err)));
+const directory=window.HelpNowDirectory;
+let directorySequence=0,directoryAbort=null,directoryCurrent=null,directoryTimer=null;
+const directoryCache=new Map();
+function scheduleSearch(){
+ loadProviders().catch(err=>notify(errorText(err)));
+ clearTimeout(directoryTimer);
+ // No API calls while typing. A selected search or submit is debounced.
+ directoryTimer=setTimeout(()=>searchDirectory(1),450);
+}
+async function searchDirectory(page=1){
+ const generation=++directorySequence;directoryAbort?.abort();directoryAbort=null;
+ const cat=$('category').value,raw=$('location').value.trim(),loc=directory.parseLocation(raw||'France entière');
+ const status=$('directoryStatus'),target=$('directoryResults'),controls=$('directoryControls');
+ target.replaceChildren();controls.hidden=true;
+ if(!loc){status.textContent='Saisissez une commune, un code postal à 5 chiffres, un département ou « France entière ».';return}
+ directoryCurrent={cat,loc,page};const requestUrl=directory.url(cat,loc,page);
+ status.textContent='Recherche dans l’annuaire public…';
+ try{
+  let data=directoryCache.get(requestUrl);
+  if(!data||Date.now()-data.time>120000){
+   const controller=new AbortController();directoryAbort=controller;
+   const timeout=setTimeout(()=>controller.abort(),12000);
+   try{
+    const response=await fetch(requestUrl,{signal:controller.signal,headers:{Accept:'application/json'},credentials:'omit',referrerPolicy:'no-referrer'});
+    if(response.status===429)throw new Error('QUOTA');
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    const rawData=await response.json();if(!Array.isArray(rawData?.results))throw new Error('Format API inattendu');
+    data={time:Date.now(),result:directory.extract(rawData,cat,loc)};directoryCache.set(requestUrl,data);
+    if(directoryCache.size>25)directoryCache.delete(directoryCache.keys().next().value);
+   }finally{clearTimeout(timeout)}
+  }
+  if(generation!==directorySequence)return;
+  const {items,totalPages}=data.result;
+  status.textContent=items.length?items.length+' entreprise(s) affichée(s) — '+(loc.kind==='department'?'département '+loc.value:loc.value)+'. Coordonnées et disponibilité non vérifiées.':'Aucune entreprise active et diffusable correspondant exactement au lieu sur cette page. Essayez la page suivante ou un code postal proche.';
+  for(const item of items){
+   const card=node('article',undefined,'card directory-card'),head=node('div',undefined,'cardhead'),avatar=node('div','E','avatar'),info=node('div');
+   info.append(node('h3',item.name),node('div',item.city+' '+item.postcode,'muted'));head.append(avatar,info);
+   const actions=node('div',undefined,'directory-actions'),official=node('a','Consulter la fiche officielle','secondary'),contact=node('a','Rechercher les coordonnées','primary'),invite=node('button','Partager une invitation à HelpNow','invite');
+   official.href=directory.companyUrl(item);contact.href=directory.contactUrl(item);
+   for(const a of [official,contact]){a.target='_blank';a.rel='noopener noreferrer'}
+   invite.type='button';invite.onclick=async()=>{const phrase='Bonjour, découvrez HelpNow pour présenter gratuitement votre activité et recevoir des demandes de devis : '+location.origin+location.pathname;try{if(navigator.share){await navigator.share({title:'Invitation HelpNow',text:phrase})}else if(navigator.clipboard){await navigator.clipboard.writeText(phrase);notify('Invitation copiée. À vous de choisir le destinataire.')}else{notify('Partagez le lien HelpNow à ce professionnel.')}}catch(e){if(e.name!=='AbortError')notify('Le partage a échoué. Vous pouvez partager le lien HelpNow.') } };
+   actions.append(contact,official);if(item.allowInvitation)actions.append(invite);card.append(head,node('span','Annuaire public · partenariat non vérifié','badge external'),node('p',item.activity),node('p','SIREN '+item.siren+' · APE '+item.ape,'directory-meta'),actions);target.append(card)
+  }
+  controls.hidden=totalPages<=1&&page===1;$('directoryPage').textContent='Page '+page+' / '+totalPages;$('directoryPrev').disabled=page<=1;$('directoryNext').disabled=page>=totalPages;
+ }catch(error){
+  if(generation!==directorySequence)return;
+  status.textContent=error.message==='QUOTA'?'L’annuaire public est temporairement saturé. Patientez avant de relancer.':'Annuaire temporairement indisponible. Relancez la recherche dans quelques instants.';
+  const link=node('a','Consulter l’Annuaire officiel des Entreprises','secondary');link.href='https://annuaire-entreprises.data.gouv.fr/';link.target='_blank';link.rel='noopener noreferrer';target.append(link)
+ }
+}
+$('directoryPrev').onclick=()=>{if(directoryCurrent?.page>1)searchDirectory(directoryCurrent.page-1)};
+$('directoryNext').onclick=()=>{if(directoryCurrent)searchDirectory(directoryCurrent.page+1)};
+
+$('searchForm').onsubmit=e=>{e.preventDefault();scheduleSearch()};
+$('category').onchange=()=>scheduleSearch();
 async function loadProviders(){
- const cat=$('category').value,q=$('location').value.trim().toLocaleLowerCase('fr');
+ const cat=$('category').value,loc=directory.parseLocation($('location').value.trim());
  [...$('categories').children].forEach((el,i)=>el.classList.toggle('active',categories[i][0]===cat));
  if(!db)return;
  let query=db.from('providers').select('id,name,category,city,postcode,description').eq('approved',true).order('name').limit(100);
  if(cat)query=query.eq('category',cat);
- // Filter by city or postal code server-side. Only allow ordinary search characters.
- if(q){const safe=q.replace(/[^\p{L}\p{N}\s'’\-]/gu,'').trim();if(safe){query=/^\d+$/.test(safe)?query.ilike('postcode',safe+'%'):query.ilike('city','%'+safe+'%')}}
+ // Supabase partners use city, postal code or department prefix; national is unfiltered.
+ if(loc?.kind==='postal')query=query.eq('postcode',loc.value);
+ else if(loc?.kind==='department')query=query.ilike('postcode',(loc.value==='2A'||loc.value==='2B'?'20':loc.value)+'%');
+ else if(loc?.kind==='city'){const safe=loc.value.replace(/[^\p{L}\p{N}\s'’\-]/gu,'').trim();if(safe)query=query.ilike('city','%'+safe+'%')}
  const rows=check(await query);$('resultsLabel').textContent=rows.length+' résultat(s)'+(rows.length===100?' · 100 premiers':'');
- $('providers').replaceChildren();if(!rows.length){empty($('providers'),'Aucun professionnel disponible avec ces critères.');return}
+ $('providers').replaceChildren();if(!rows.length){empty($('providers'),'Aucun partenaire HelpNow inscrit avec ces critères. Consultez l’annuaire public ci-dessous.');return}
  for(const p of rows){
    const card=node('article',undefined,'card'),head=node('div',undefined,'cardhead'),avatar=node('div',categories.find(c=>c[0]===p.category)?.[1]||'🛠️','avatar'),info=node('div');
    info.append(node('h3',p.name),node('div',p.category+' · '+p.city+' '+p.postcode,'muted'));head.append(avatar,info);
    const button=node('button','Demander un devis','primary');button.type='button';button.onclick=()=>openQuote(p);
-   card.append(head,node('span','Profil publié','badge'),node('p',p.description),button);$('providers').append(card)
+   card.append(head,node('span','Partenaire HelpNow','badge'),node('p',p.description),button);$('providers').append(card)
  }
 }
 function openQuote(p){if(!user){notify('Connectez-vous avec un compte particulier.');location.hash='account';return}if(profile?.role!=='client'){notify('Les demandes sont réservées aux comptes particuliers.');return}selectedProvider=p;$('targetPro').textContent=p.name+' · '+p.category;$('quoteCity').value=p.city;$('quoteDescription').value='';$('quoteDialog').showModal()}
@@ -84,7 +139,7 @@ async function refreshSession(){
 }
 function legacyAnon(key){try{return JSON.parse(atob(key.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='anon'}catch{return false}}
 function validConfig(c){if(!c||typeof c.url!=='string'||typeof c.publishableKey!=='string')return false;try{const u=new URL(c.url);return u.protocol==='https:'&&u.hostname.endsWith('.supabase.co')&&(c.publishableKey.startsWith('sb_publishable_')||legacyAnon(c.publishableKey))}catch{return false}}
-try{const config=window.HELPNOW_CONFIG;if(validConfig(config)&&window.supabase){db=window.supabase.createClient(config.url,config.publishableKey);db.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){recovery=true;location.hash='account'}if(event==='SIGNED_OUT')recovery=false;setTimeout(()=>refreshSession().catch(e=>notify(errorText(e))),0)});refreshSession().catch(e=>notice(errorText(e)))}else{notice('Configuration requise : HelpNow V2 n’est pas encore relié à son projet Supabase. Aucun compte ou devis réel ne peut être créé pour le moment.');empty($('providers'),'Les professionnels apparaîtront après activation et validation de leur fiche.');for(const form of [$('authForm'),$('searchForm')])form.querySelectorAll('button,input,select').forEach(el=>el.disabled=true);$('loginTab').disabled=$('signupTab').disabled=true}}
+try{const config=window.HELPNOW_CONFIG;if(validConfig(config)&&window.supabase){db=window.supabase.createClient(config.url,config.publishableKey);db.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){recovery=true;location.hash='account'}if(event==='SIGNED_OUT')recovery=false;setTimeout(()=>refreshSession().catch(e=>notify(errorText(e))),0)});refreshSession().catch(e=>notice(errorText(e)))}else{notice('Configuration requise : HelpNow V3 n’est pas encore relié à son projet Supabase. Aucun compte ou devis réel ne peut être créé pour le moment.');empty($('providers'),'Les professionnels apparaîtront après activation et validation de leur fiche.');for(const form of [$('authForm')])form.querySelectorAll('button,input,select').forEach(el=>el.disabled=true);$('loginTab').disabled=$('signupTab').disabled=true}}
 catch(e){notice('Impossible de démarrer la connexion à Supabase. Vérifiez la configuration.')}
 let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});$('install').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null}else notify('Depuis votre navigateur, ouvrez le menu puis choisissez Ajouter à l’écran d’accueil. Sur iPhone : Safari → Partager.')};
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
