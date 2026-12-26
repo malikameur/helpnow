@@ -1,139 +1,19 @@
 <!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#155eef">
-  <meta name="description" content="HelpNow — trouvez un professionnel de proximité et demandez un devis.">
-  <title>HelpNow — Le bon professionnel, près de chez vous</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <style>
-    :root{--blue:#155eef;--navy:#102a56;--ink:#172b4d;--muted:#667085;--line:#e6eaf0;--bg:#f5f7fb;--white:#fff;--green:#067647}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-    button,input,select,textarea{font:inherit}button{cursor:pointer}
-    .top{background:linear-gradient(120deg,#1048c8,#2879f5);color:white;padding:18px max(20px,calc((100% - 1120px)/2)) 24px}
-    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1120px;margin:auto}
-    .brand{font-weight:850;font-size:23px;letter-spacing:-.7px}.brand span{color:#b9d2ff}
-    .nav-actions{display:flex;gap:8px;align-items:center}.ghost{border:1px solid #ffffff70;background:#ffffff16;color:white;border-radius:10px;padding:9px 12px}
-    .hero{max-width:1120px;margin:34px auto 0}.hero h1{font-size:clamp(29px,5vw,46px);line-height:1.08;max-width:680px;margin:0 0 12px;letter-spacing:-1.3px}.hero p{color:#e2ebff;max-width:600px;margin:0 0 20px}
-    .searchbar{background:white;border-radius:14px;padding:8px;display:flex;gap:8px;max-width:760px;box-shadow:0 12px 30px #082c7733}.searchbar input{border:0;outline:0;min-width:0;flex:1;padding:10px;color:var(--ink)}
-    .btn{border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:white;font-weight:700}.btn:hover{filter:brightness(.95)}.btn.secondary{background:#eaf1ff;color:#1749ad}.btn.light{background:white;color:var(--blue)}
-    main{max-width:1120px;margin:26px auto;padding:0 18px 60px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.section-head h2{margin:0;font-size:21px;letter-spacing:-.4px}.sub{color:var(--muted);font-size:13px;margin:3px 0 0}
-    .categories{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.cat{border:1px solid var(--line);background:white;border-radius:14px;padding:15px 8px;text-align:center;color:var(--ink);font-weight:650}.cat .emoji{display:block;font-size:25px;margin-bottom:5px}.cat.active{border-color:var(--blue);background:#eff5ff;color:#1247b5}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px}.provider-top{display:flex;align-items:center;gap:11px}.avatar{width:44px;height:44px;border-radius:13px;background:#eaf1ff;color:#155eef;display:grid;place-items:center;font-size:21px;font-weight:800}.provider h3{margin:0;font-size:16px}.provider small{color:var(--muted)}.rating{color:#9a6700;font-size:13px;margin:10px 0}.pill{display:inline-block;background:#eef4ff;color:#1849a9;border-radius:30px;padding:4px 9px;font-size:12px;font-weight:700}.card p{color:var(--muted);font-size:13px;margin:9px 0 14px}
-    .notice{border:1px solid #fedf89;background:#fffaeb;color:#854a0e;border-radius:12px;padding:12px 14px;font-size:13px;margin-top:18px}
-    .panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:20px}.panel h2{margin:0 0 5px;font-size:20px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700}.field input,.field select,.field textarea{width:100%;border:1px solid #d0d5dd;border-radius:9px;padding:10px;background:white;color:var(--ink)}textarea{min-height:84px;resize:vertical}
-    .tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 13px;border-radius:9px;font-weight:700}.tab.active{background:#eaf1ff;border-color:#b7ccff;color:#1749ad}
-    .hidden{display:none!important}.requests{display:grid;gap:9px;margin-top:12px}.request{padding:12px;border:1px solid var(--line);border-radius:11px;background:#fbfcff}.request strong{display:block}.request small{color:var(--muted)}
-    footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var(--muted);font-size:12px;background:white}
-    .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#102a56;color:white;padding:11px 16px;border-radius:10px;box-shadow:0 8px 30px #0002;z-index:5;max-width:90vw}
-    @media(max-width:800px){.categories{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr 1fr}.hero{margin-top:24px}.top{padding-left:18px;padding-right:18px}}
-    @media(max-width:540px){.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.searchbar{flex-wrap:wrap}.searchbar input{flex-basis:100%}.nav-actions .ghost{font-size:12px;padding:8px}.section-head{align-items:start;flex-direction:column}}
-  </style>
-</head>
-<body>
-<header class="top">
-  <div class="nav">
-    <div class="brand">Help<span>Now</span></div>
-    <div class="nav-actions">
-      <button class="ghost" id="installBtn" hidden>Installer l’app</button>
-      <button class="ghost" id="roleBtn">Espace professionnel</button>
-    </div>
-  </div>
-  <div class="hero">
-    <h1>Le bon professionnel,<br>près de chez vous.</h1>
-    <p>Décrivez votre besoin, comparez les professionnels et demandez un devis simplement.</p>
-    <div class="searchbar">
-      <input id="location" aria-label="Ville ou code postal" placeholder="Ville ou code postal (ex. 78000)">
-      <button class="btn" id="searchBtn">Rechercher</button>
-    </div>
-  </div>
-</header>
-<main>
-  <div class="section-head"><div><h2>De quel service avez-vous besoin ?</h2><p class="sub">Choisissez une catégorie pour découvrir les services.</p></div></div>
-  <div class="categories" id="categories">
-    <button class="cat active" data-cat="Tous"><span class="emoji">🔎</span>Tous</button>
-    <button class="cat" data-cat="Électricité"><span class="emoji">💡</span>Électricité</button>
-    <button class="cat" data-cat="Plomberie"><span class="emoji">🔧</span>Plomberie</button>
-    <button class="cat" data-cat="Ménage"><span class="emoji">🧹</span>Ménage</button>
-    <button class="cat" data-cat="Bricolage"><span class="emoji">🛠️</span>Bricolage</button>
-    <button class="cat" data-cat="Jardinage"><span class="emoji">🌿</span>Jardinage</button>
-  </div>
-  <div class="section-head"><div><h2>Professionnels</h2><p class="sub" id="resultText">Exemples de profils de démonstration — aucun n’est encore partenaire.</p></div></div>
-  <div class="grid" id="providers"></div>
-  <div class="notice"><strong>Version de démonstration :</strong> les profils affichés sont fictifs. HelpNow ne propose pas encore de professionnels vérifiés, de paiement ni de réservation confirmée. Ne transmettez pas de données sensibles.</div>
-
-  <section class="panel" id="requestPanel">
-    <h2>Décrire mon besoin</h2><p class="sub">Envoyez une demande de démonstration. Elle sera enregistrée uniquement sur cet appareil.</p>
-    <form id="requestForm" class="formgrid">
-      <div class="field"><label for="service">Type de service</label><select id="service" required><option value="">Choisir…</option><option>Électricité</option><option>Plomberie</option><option>Ménage</option><option>Bricolage</option><option>Jardinage</option><option>Déménagement</option></select></div>
-      <div class="field"><label for="city">Ville / code postal</label><input id="city" required placeholder="Ex. Versailles"></div>
-      <div class="field full"><label for="details">Votre besoin</label><textarea id="details" required placeholder="Décrivez brièvement la prestation souhaitée…"></textarea></div>
-      <div class="field"><label for="contact">Votre prénom (facultatif)</label><input id="contact" placeholder="Prénom"></div>
-      <div class="field"><label for="when">Quand ?</label><select id="when"><option>Flexible</option><option>Dès que possible</option><option>Cette semaine</option><option>À une date précise</option></select></div>
-      <div class="field full"><button class="btn" type="submit">Enregistrer ma demande de test</button></div>
-    </form>
-  </section>
-
-  <section class="panel" id="proPanel">
-    <h2>Espace professionnel</h2><p class="sub">Créez un profil de démonstration sur cet appareil.</p>
-    <form id="proForm" class="formgrid">
-      <div class="field"><label for="proName">Nom de l’entreprise / professionnel</label><input id="proName" required placeholder="Nom affiché"></div>
-      <div class="field"><label for="proCategory">Activité</label><select id="proCategory" required><option>Électricité</option><option>Plomberie</option><option>Ménage</option><option>Bricolage</option><option>Jardinage</option><option>Déménagement</option></select></div>
-      <div class="field"><label for="proCity">Ville / zone desservie</label><input id="proCity" required placeholder="Ville"></div>
-      <div class="field"><label for="proPhone">Téléphone (démo uniquement)</label><input id="proPhone" placeholder="Non publié"></div>
-      <div class="field full"><label for="proDesc">Présentation</label><textarea id="proDesc" placeholder="Décrivez vos services…"></textarea></div>
-      <div class="field full"><button class="btn" type="submit">Créer mon profil de démonstration</button></div>
-    </form>
-    <div id="proList" class="requests"></div>
-  </section>
-
-  <section class="panel">
-    <div class="section-head" style="margin:0 0 8px"><div><h2>Mes demandes sur cet appareil</h2><p class="sub">Historique local de démonstration.</p></div><button class="btn secondary" id="clearBtn">Effacer</button></div>
-    <div id="requestList" class="requests"><p class="sub">Aucune demande enregistrée.</p></div>
-  </section>
-</main>
-<footer>HelpNow • Prototype de validation • Contact et mentions légales à compléter avant ouverture au public.</footer>
-<div id="toast" class="toast hidden" role="status"></div>
-<script>
-const demoProviders = [
- {name:"Élec Démo",cat:"Électricité",city:"Versailles",desc:"Exemple de profil pour dépannage et petits travaux électriques.",rating:"Profil fictif"},
- {name:"Plomberie Démo",cat:"Plomberie",city:"Saint-Germain-en-Laye",desc:"Exemple de profil pour recherche de fuite et réparation.",rating:"Profil fictif"},
- {name:"Maison Claire Démo",cat:"Ménage",city:"Bois-d’Arcy",desc:"Exemple de profil pour entretien régulier du logement.",rating:"Profil fictif"},
- {name:"Bricolage Démo",cat:"Bricolage",city:"Rambouillet",desc:"Exemple de profil pour montage et petites réparations.",rating:"Profil fictif"},
- {name:"Jardin Démo",cat:"Jardinage",city:"Plaisir",desc:"Exemple de profil pour entretien de jardin.",rating:"Profil fictif"},
- {name:"Move Démo",cat:"Déménagement",city:"Montigny-le-Bretonneux",desc:"Exemple de profil pour aide au déménagement.",rating:"Profil fictif"}
-];
-let selected="Tous";
-const $=id=>document.getElementById(id);
-function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2800)}
-function getData(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch{return []}}
-function saveData(k,v){localStorage.setItem(k,JSON.stringify(v))}
-function renderProviders(){
- const custom=getData("hn-providers").map(p=>({...p,rating:"Profil créé sur cet appareil"}));
- const all=[...custom,...demoProviders].filter(p=>selected==="Tous"||p.cat===selected);
- $("providers").innerHTML=all.map((p,i)=>`<article class="card"><div class="provider-top"><div class="avatar">${p.cat==="Électricité"?"⚡":p.cat==="Plomberie"?"🔧":p.cat==="Ménage"?"✦":"✚"}</div><div class="provider"><h3>${esc(p.name)}</h3><small>${esc(p.cat)} • ${esc(p.city)}</small></div></div><div class="rating">${esc(p.rating)}</div><span class="pill">Profil de démonstration</span><p>${esc(p.desc||"Présentation non renseignée.")}</p><button class="btn secondary" onclick="fillRequest('${escAttr(p.cat)}','${escAttr(p.city)}')">Demander un devis</button></article>`).join("")||"<p>Aucun profil dans cette catégorie pour le moment.</p>";
- $("resultText").textContent=`${all.length} profil(s) affiché(s) — profils de démonstration, non vérifiés.`;
-}
-function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function escAttr(s){return esc(s).replace(/`/g,"&#96;")}
-function fillRequest(cat,city){$("service").value=cat;$("city").value=city;$("requestPanel").scrollIntoView({behavior:"smooth"})}
-function renderRequests(){
- const a=getData("hn-requests");$("requestList").innerHTML=a.length?a.map(r=>`<div class="request"><strong>${esc(r.service)} — ${esc(r.city)}</strong><small>${esc(r.when)} • ${esc(r.date)}</small><div>${esc(r.details)}</div></div>`).join(""):'<p class="sub">Aucune demande enregistrée.</p>';
-}
-function renderPros(){
- const a=getData("hn-providers");$("proList").innerHTML=a.length?a.map(p=>`<div class="request"><strong>${esc(p.name)} — ${esc(p.cat)}</strong><small>${esc(p.city)} • Profil local de démonstration</small></div>`).join(""):'<p class="sub">Aucun profil créé.</p>';
-}
-$("categories").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;selected=b.dataset.cat;document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x===b));renderProviders()});
-$("searchBtn").onclick=()=>{const q=$("location").value.trim().toLocaleLowerCase("fr");if(!q){toast("Saisissez une ville ou un code postal.");return}const cards=[...document.querySelectorAll("#providers .card")];let count=0;cards.forEach(c=>{const match=c.textContent.toLocaleLowerCase("fr").includes(q);c.classList.toggle("hidden",!match);if(match)count++});$("resultText").textContent=`${count} profil(s) correspondant(s) à « ${$("location").value} » — démonstration uniquement.`};
-$("requestForm").onsubmit=e=>{e.preventDefault();const a=getData("hn-requests");a.unshift({service:$("service").value,city:$("city").value,details:$("details").value,when:$("when").value,date:new Date().toLocaleString("fr-FR")});saveData("hn-requests",a);e.target.reset();renderRequests();toast("Demande de test enregistrée sur cet appareil.")};
-$("proForm").onsubmit=e=>{e.preventDefault();const a=getData("hn-providers");a.unshift({name:$("proName").value,cat:$("proCategory").value,city:$("proCity").value,phone:$("proPhone").value,desc:$("proDesc").value});saveData("hn-providers",a);e.target.reset();renderPros();renderProviders();toast("Profil de démonstration créé sur cet appareil.")};
-$("clearBtn").onclick=()=>{if(confirm("Effacer les demandes enregistrées sur cet appareil ?")){saveData("hn-requests",[]);renderRequests();toast("Historique effacé.")}};
-$("roleBtn").onclick=()=>{const p=$("proPanel");p.scrollIntoView({behavior:"smooth"});$("proName").focus()};
-let installPrompt;$("installBtn").onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("installBtn").hidden=true};
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("installBtn").hidden=false});
-if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
-renderProviders();renderRequests();renderPros();
-</script>
-</body></html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#155eef"><meta name="description" content="HelpNow, services de proximité."><title>HelpNow — Services de proximité</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css"><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script><script defer src="config.js"></script><script defer src="app.js"></script></head>
+<body><header><nav class="wrap"><a class="brand" href="#home"><span class="mark">H</span>Help<span>Now</span></a><div class="nav"><a href="#discover">Services</a><a href="#account" id="accountLink">Connexion</a><button type="button" class="outline" id="signout" hidden>Déconnexion</button></div></nav></header>
+<main class="wrap" id="home">
+<div class="beta"><span></span> Bêta V2 · Demandes de devis, sans paiement</div>
+<section class="hero"><div><p class="eyebrow">SERVICES DE PROXIMITÉ</p><h1>Un coup de main.<br><em>Tout près de chez vous.</em></h1><p>Trouvez un professionnel, décrivez votre besoin et échangez un devis en toute simplicité.</p><a class="primary" href="#discover">Trouver un professionnel <span>→</span></a></div><div class="hero-art" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="bigmark">H<span>+</span></div><div class="float f1">🔧 <span>Plomberie</span></div><div class="float f2">🌿 <span>Jardinage</span></div><div class="float f3">⚡ <span>Électricité</span></div></div></section>
+<div id="status" role="status" class="notice" hidden></div>
+<section id="discover"><div class="sectionhead"><div><h2>Que recherchez-vous ?</h2><p>Choisissez un service et une commune.</p></div></div><form id="searchForm" class="search"><label>Service<select id="category"><option value="">Tous les services</option></select></label><label>Ville ou code postal<input id="location" placeholder="Ex. Versailles ou 78000" maxlength="100"></label><button class="primary">Rechercher</button></form><div class="categories" id="categories"></div><div class="sectionhead"><h2>Professionnels</h2><span id="resultsLabel" class="muted"></span></div><div id="providers" class="cards"><div class="empty">Connexion à la base de données requise.</div></div></section>
+<section id="account" class="panel"><div class="sectionhead"><div><h2>Mon espace HelpNow</h2><p id="accountSubtitle">Connectez-vous pour envoyer ou recevoir des demandes.</p></div></div>
+<div id="guest"><div class="tabs"><button class="tab active" id="loginTab" type="button">Connexion</button><button class="tab" id="signupTab" type="button">Créer un compte</button></div>
+<form id="authForm" class="form"><label id="nameField" hidden>Votre prénom / nom affiché<input id="name" maxlength="100" autocomplete="name"></label><label id="roleField" hidden>Votre profil<select id="role"><option value="client">Particulier — je cherche un service</option><option value="pro">Professionnel — je propose mes services</option></select></label><label>Adresse e-mail<input id="email" type="email" autocomplete="email" required maxlength="254"></label><label>Mot de passe<input id="password" type="password" minlength="8" autocomplete="current-password" required></label><button class="primary" id="authSubmit" type="submit">Se connecter</button><button class="linkbutton" id="resetPassword" type="button">Mot de passe oublié ?</button></form></div>
+<div id="recovery" hidden><form id="recoveryForm" class="form"><label>Nouveau mot de passe<input id="newPassword" type="password" minlength="8" autocomplete="new-password" required></label><button class="primary">Mettre à jour le mot de passe</button></form></div>
+<div id="member" hidden><div class="profileheader"><div><strong id="memberName"></strong><p id="memberRole" class="muted"></p></div><button id="refresh" class="secondary" type="button">Actualiser</button></div>
+<form id="profileForm" class="form"><label>Mon nom affiché<input id="profileName" maxlength="100" required></label><button class="secondary">Enregistrer mon profil</button></form>
+<div id="proSection" hidden><h3>Ma fiche professionnelle</h3><div id="approval" class="notice"></div><form id="proForm" class="form"><label>Nom commercial<input id="proName" minlength="2" maxlength="100" required></label><label>Activité<select id="proCategory" required></select></label><label>Commune<input id="proCity" minlength="2" maxlength="100" required></label><label>Code postal<input id="proPostcode" inputmode="numeric" pattern="[0-9]{5}" required></label><label>Présentation publique<textarea id="proDescription" minlength="10" maxlength="1500" required placeholder="Présentez vos services, sans données personnelles de clients."></textarea></label><button class="primary">Enregistrer ma fiche</button></form></div>
+<h3 id="requestsHeading">Mes demandes</h3><div id="requests"></div></div></section>
+<section class="how"><h2>Comment ça marche ?</h2><div class="steps"><div><b>1</b><strong>Choisissez un service</strong><p>Recherchez un professionnel par activité ou commune.</p></div><div><b>2</b><strong>Demandez un devis</strong><p>Décrivez votre besoin sans adresse précise ni données sensibles.</p></div><div><b>3</b><strong>Recevez une proposition</strong><p>Le professionnel répond et vous choisissez la suite.</p></div></div></section>
+</main><footer><div class="wrap"><strong>HelpNow</strong><p>Bêta de test. Aucun paiement, aucune réservation ferme. Les conditions et la politique de confidentialité seront à valider avant ouverture commerciale.</p><button class="secondary" id="install" type="button">Installer HelpNow</button></div></footer>
+<dialog id="quoteDialog"><form id="quoteForm" class="form"><div class="sectionhead"><h2>Demander un devis</h2><button class="secondary" id="closeDialog" type="button">Fermer</button></div><p id="targetPro" class="muted"></p><label>Commune de la prestation<input id="quoteCity" minlength="2" maxlength="100" required></label><label>Votre besoin<textarea id="quoteDescription" minlength="10" maxlength="2000" required placeholder="Ex. remplacer une prise dans la cuisine. Pas d'adresse exacte ni de numéro de téléphone."></textarea></label><button class="primary">Envoyer la demande</button></form></dialog><div class="toast" id="toast" role="status" hidden></div></body></html>

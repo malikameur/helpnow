@@ -1,11 +1,1 @@
-{
-  "name": "HelpNow — Services de proximité",
-  "short_name": "HelpNow",
-  "description": "Trouvez un professionnel et demandez un devis.",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#f5f7fb",
-  "theme_color": "#155eef",
-  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
-}
+{"name": "HelpNow — Services de proximité", "short_name": "HelpNow", "description": "Demandez un devis à un professionnel.", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#f6f8fc", "theme_color": "#155eef", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}, {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}
