@@ -11,13 +11,13 @@
 .search{grid-template-columns:1fr 1.4fr 1fr auto;align-items:end}.search-hint{grid-column:1/-1;margin:0;font-size:.84rem;color:var(--muted);grid-row:2}.location-field{position:relative;min-width:0;display:grid;gap:6px}.location-field>label{font-weight:700}.location-field>input{width:100%;min-width:0}.location-field #locationSuggestions{position:absolute;z-index:20;top:100%;margin-top:5px;width:100%;max-height:300px;overflow:auto;background:white;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 12px 30px #172b4d25}.geo-option{display:block;width:100%;padding:11px 12px;border:0;border-bottom:1px solid var(--line);background:#fff;text-align:left;color:var(--ink)}.geo-option:last-child{border-bottom:0}.geo-option[aria-selected=true],.geo-option:hover{background:#e8f0ff}.geo-option strong,.geo-option small{display:block}.geo-option small,.geo-message{color:var(--muted);font-size:.84rem}.geo-message{margin:0;padding:12px}.search select:disabled{opacity:.7}.distance-label{font-size:.84rem;font-weight:650;color:#155eef} @media(max-width:850px){.search{grid-template-columns:1fr 1fr}.search-hint{grid-row:auto}.search button.primary{grid-column:1/-1}} @media(max-width:560px){.search{grid-template-columns:1fr}.search-hint{grid-column:auto}.location-field #locationSuggestions{position:relative;top:auto;margin:0;box-shadow:0 4px 12px #172b4d15}}
 .location-gps{border:1px solid #b9d1ff;border-radius:10px;background:#edf4ff;padding:8px 10px;color:#1849a9;font-size:.88rem;font-weight:700;text-align:center}.location-gps:disabled{opacity:.6}.gps-note{grid-column:1/-1;color:var(--muted);font-size:.77rem;margin:0}.view-bar{display:flex;justify-content:flex-end;margin:22px 0 16px}.view-switch{display:inline-flex;background:#e8eef8;padding:4px;border-radius:12px;gap:4px}.view-switch button{min-width:100px;border:0;border-radius:9px;padding:9px 16px;background:transparent;color:var(--ink);font-weight:700}.view-switch button[aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:0 1px 5px #172b4d18}.map-panel{border:1px solid var(--line);border-radius:16px;background:white;padding:16px;margin:0 0 22px;min-width:0}.map-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.map-heading h2{margin:0;font-size:1.2rem}.map-heading button{font-size:.82rem;padding:8px 10px}.map-panel #mapStatus{font-size:.86rem;margin:9px 0}.map-panel #resultMap{height:clamp(300px,54vh,510px);width:100%;border-radius:12px;overflow:hidden;background:#e7edf3;z-index:0}.map-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin:12px 0 6px}.map-legend span{display:flex;align-items:center;gap:5px}.map-dot{width:11px;height:11px;border:2px solid white;box-shadow:0 0 0 1px #98a2b3;border-radius:50%;display:inline-block}.public-dot{background:#155eef}.pro-dot{background:#00845c}.center-dot{background:#111c33}.map-note{font-size:.75rem;color:var(--muted);margin:6px 0 0}.map-note a{text-decoration:underline}.map-pin{border:0;background:transparent}.map-pin span{height:29px;min-width:29px;display:grid;place-items:center;background:#155eef;color:#fff;border:2px solid #fff;border-radius:50%;box-shadow:0 2px 6px #10182866;font-size:12px;font-weight:800}.map-pin.pro-pin span{background:#00845c}.map-popup{display:grid;gap:8px;max-height:210px;overflow:auto;min-width:190px}.map-popup article{display:grid;gap:3px;border-bottom:1px solid #e4e9f2;padding:4px 0 8px}.map-popup article:last-child{border:0}.map-popup a,.map-popup button{display:inline-block;color:#155eef;font-weight:700;font-size:12px;text-align:left;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}.map-popup small{color:#667085}
 @media(min-width:851px){.search{align-items:center}.search .primary{align-self:center}.search-hint{grid-row:2}.search>button.primary{grid-column:4;grid-row:1}.gps-note{grid-row:3}.location-field #locationSuggestions{top:100%}}@media(max-width:560px){.view-bar{justify-content:stretch}.view-switch{width:100%}.view-switch button{flex:1}.map-panel{padding:10px}}
-</style><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script><script defer src="config.js"></script></head>
+.category-notice{margin:12px 0;padding:12px 14px;background:#edf4ff;border:1px solid #cfe0fb;border-radius:12px;color:#294a78;font-size:.88rem}.category-notice a{text-decoration:underline;font-weight:650}.service-info{margin:0!important;color:#68480d;font-size:.85rem;padding:8px 10px;background:#fff7e6;border-radius:8px}.categories{gap:7px}.categories .chip{font-size:.87rem;padding:8px 11px}</style><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script><script defer src="config.js"></script></head>
 <body><header><nav class="wrap"><a class="brand" href="#home"><span class="mark">H</span>Help<span>Now</span></a><div class="nav"><a href="#discover">Services</a><a href="#account" id="accountLink">Connexion</a><button type="button" class="outline" id="signout" hidden>Déconnexion</button></div></nav></header>
 <main class="wrap" id="home">
-<div class="beta"><span></span> Bêta V3.3.1 · Annuaire public et demandes de devis</div>
-<section class="hero"><div><p class="eyebrow">SERVICES DE PROXIMITÉ</p><h1>Un coup de main.<br><em>Tout près de chez vous.</em></h1><p>Trouvez des professionnels près de chez vous et demandez un devis aux partenaires HelpNow.</p><a class="primary" href="#discover">Trouver un professionnel <span>→</span></a></div><div class="hero-art" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="bigmark">H<span>+</span></div><div class="float f1">🔧 <span>Plomberie</span></div><div class="float f2">🌿 <span>Jardinage</span></div><div class="float f3">⚡ <span>Électricité</span></div></div></section>
+<div class="beta"><span></span> Bêta V3.4 · Annuaire public et demandes de devis</div>
+<section class="hero"><div><p class="eyebrow">SERVICES DE PROXIMITÉ</p><h1>Un coup de main.<br><em>Tout près de chez vous.</em></h1><p>Trouvez des professionnels, des services et des lieux de proximité. Demandez un devis aux partenaires HelpNow.</p><a class="primary" href="#discover">Trouver un professionnel <span>→</span></a></div><div class="hero-art" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="bigmark">H<span>+</span></div><div class="float f1">🔧 <span>Plomberie</span></div><div class="float f2">🌿 <span>Jardinage</span></div><div class="float f3">⚡ <span>Électricité</span></div></div></section>
 <div id="status" role="status" class="notice" hidden></div>
-<section id="discover"><div class="sectionhead"><div><h2>Que recherchez-vous ?</h2><p>Recherchez dans toute la France par métier, ville, code postal ou département.</p></div></div><form id="searchForm" class="search"><label>Service<select id="category"><option value="">Tous les services</option></select></label><div class="location-field"><label for="location">Ville, code postal ou département</label><input id="location" placeholder="Ex. 78000, Versailles, 78" maxlength="100" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="locationSuggestions"><button id="gpsButton" type="button" class="location-gps">⌖ Utiliser ma position</button><div id="locationSuggestions" role="listbox" aria-label="Communes et zones proposées" hidden></div></div><label>Périmètre<select id="radius" disabled><option value="0">Zone saisie / commune seule</option><option value="5">5 km autour</option><option value="10">10 km autour</option><option value="20">20 km autour</option><option value="30">30 km autour</option><option value="50">50 km autour</option></select></label><p class="search-hint" id="radiusHint" aria-live="polite">Choisissez une commune proposée pour activer le rayon. Les distances sont à vol d’oiseau.</p><p id="gpsStatus" class="gps-note" role="status">La localisation est facultative. Une position arrondie est envoyée au service de recherche public uniquement pour effectuer la recherche.</p><button class="primary">Rechercher</button></form><div class="categories" id="categories"></div><div class="view-bar"><div class="view-switch" role="group" aria-label="Affichage des résultats"><button id="viewList" type="button" aria-pressed="true">☷ Liste</button><button id="viewMap" type="button" aria-pressed="false">⌖ Carte</button></div></div><section id="mapPanel" class="map-panel" hidden aria-label="Carte des professionnels"><div class="map-heading"><h2>Carte des résultats</h2><button id="mapFit" class="secondary" type="button">Recentrer</button></div><p id="mapStatus" class="muted" role="status">Lancez une recherche pour afficher les entreprises.</p><div id="resultMap" aria-label="Carte interactive des entreprises" tabindex="0"></div><div class="map-legend"><span><i class="map-dot public-dot"></i> Annuaire public</span><span><i class="map-dot pro-dot"></i> Partenaire HelpNow</span><span><i class="map-dot center-dot"></i> Centre de recherche</span></div><p class="map-note">Repères arrondis, non destinés à la navigation. La carte affiche les résultats de la page actuelle et les partenaires localisables. Le fond de carte peut transmettre la zone affichée à OpenStreetMap. <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Signaler une erreur de carte</a>.</p></section><div class="sectionhead"><h2>Partenaires HelpNow</h2><span id="resultsLabel" class="muted"></span></div><div id="providers" class="cards"><div class="empty">Connexion à la base de données requise.</div></div><div class="sectionhead directory-head"><div><h2>Annuaire des entreprises</h2><p>Entreprises recensées par les données publiques de l’État. Ces fiches ne sont pas reliées aux comptes HelpNow.</p></div></div><div id="directoryStatus" class="directory-notice" role="status">Indiquez une commune, un code postal, un département ou « France entière », puis lancez la recherche.</div><div id="directoryResults" class="cards"></div><div id="directoryControls" class="directory-controls" hidden><button type="button" class="secondary" id="directoryPrev">Précédent</button><span id="directoryPage" class="muted"></span><button type="button" class="secondary" id="directoryNext">Suivant</button></div><p class="directory-source">Source : <a href="https://www.data.gouv.fr/dataservices/api-recherche-dentreprises" target="_blank" rel="noopener noreferrer">API Recherche d’entreprises (data.gouv.fr)</a>. Les données sont indicatives : aucune disponibilité, qualification, garantie ou note n’est vérifiée par HelpNow. Les coordonnées directes ne sont pas fournies par cette source.</p></section>
+<section id="discover"><div class="sectionhead"><div><h2>Que recherchez-vous ?</h2><p>Recherchez dans toute la France par métier, ville, code postal ou département.</p></div></div><form id="searchForm" class="search"><label>Service<select id="category"><option value="">Tous les services</option></select></label><div class="location-field"><label for="location">Ville, code postal ou département</label><input id="location" placeholder="Ex. 78000, Versailles, 78" maxlength="100" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="locationSuggestions"><button id="gpsButton" type="button" class="location-gps">⌖ Utiliser ma position</button><div id="locationSuggestions" role="listbox" aria-label="Communes et zones proposées" hidden></div></div><label>Périmètre<select id="radius" disabled><option value="0">Zone saisie / commune seule</option><option value="5">5 km autour</option><option value="10">10 km autour</option><option value="20">20 km autour</option><option value="30">30 km autour</option><option value="50">50 km autour</option></select></label><p class="search-hint" id="radiusHint" aria-live="polite">Choisissez une commune proposée pour activer le rayon. Les distances sont à vol d’oiseau.</p><p id="gpsStatus" class="gps-note" role="status">La localisation est facultative. Une position arrondie est envoyée au service de recherche public uniquement pour effectuer la recherche.</p><button class="primary">Rechercher</button></form><div class="categories" id="categories"></div><p id="categoryNotice" class="category-notice" hidden></p><div class="view-bar"><div class="view-switch" role="group" aria-label="Affichage des résultats"><button id="viewList" type="button" aria-pressed="true">☷ Liste</button><button id="viewMap" type="button" aria-pressed="false">⌖ Carte</button></div></div><section id="mapPanel" class="map-panel" hidden aria-label="Carte des professionnels"><div class="map-heading"><h2>Carte des résultats</h2><button id="mapFit" class="secondary" type="button">Recentrer</button></div><p id="mapStatus" class="muted" role="status">Lancez une recherche pour afficher les entreprises.</p><div id="resultMap" aria-label="Carte interactive des entreprises" tabindex="0"></div><div class="map-legend"><span><i class="map-dot public-dot"></i> Annuaire public</span><span><i class="map-dot pro-dot"></i> Partenaire HelpNow</span><span><i class="map-dot center-dot"></i> Centre de recherche</span></div><p class="map-note">Repères arrondis, non destinés à la navigation. La carte affiche les résultats de la page actuelle et les partenaires localisables. Le fond de carte peut transmettre la zone affichée à OpenStreetMap. <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Signaler une erreur de carte</a>.</p></section><div class="sectionhead"><h2>Partenaires HelpNow</h2><span id="resultsLabel" class="muted"></span></div><div id="providers" class="cards"><div class="empty">Connexion à la base de données requise.</div></div><div class="sectionhead directory-head"><div><h2>Annuaire des entreprises</h2><p>Entreprises et établissements recensés dans les annuaires publics. Ces fiches ne sont pas reliées aux comptes HelpNow.</p></div></div><div id="directoryStatus" class="directory-notice" role="status">Indiquez une commune, un code postal, un département ou « France entière », puis lancez la recherche.</div><div id="directoryResults" class="cards"></div><div id="directoryControls" class="directory-controls" hidden><button type="button" class="secondary" id="directoryPrev">Précédent</button><span id="directoryPage" class="muted"></span><button type="button" class="secondary" id="directoryNext">Suivant</button></div><p class="directory-source">Source : <a href="https://www.data.gouv.fr/dataservices/api-recherche-dentreprises" target="_blank" rel="noopener noreferrer">API Recherche d’entreprises (data.gouv.fr)</a>. Pour les écoles : <a href="https://data.education.gouv.fr/explore/dataset/fr-en-annuaire-education/" target="_blank" rel="noopener noreferrer">Annuaire de l’Éducation nationale</a>. Les données sont indicatives : aucune disponibilité, qualification, garantie ou note n’est vérifiée par HelpNow. Les coordonnées directes ne sont pas fournies par cette source.</p></section>
 <section id="account" class="panel"><div class="sectionhead"><div><h2>Mon espace HelpNow</h2><p id="accountSubtitle">Connectez-vous pour envoyer ou recevoir des demandes.</p></div></div>
 <div id="guest"><div class="tabs"><button class="tab active" id="loginTab" type="button">Connexion</button><button class="tab" id="signupTab" type="button">Créer un compte</button></div>
 <form id="authForm" class="form"><label id="nameField" hidden>Votre prénom / nom affiché<input id="name" maxlength="100" autocomplete="name"></label><label id="roleField" hidden>Votre profil<select id="role"><option value="client">Particulier — je cherche un service</option><option value="pro">Professionnel — je propose mes services</option></select></label><label>Adresse e-mail<input id="email" type="email" autocomplete="email" required maxlength="254"></label><label>Mot de passe<input id="password" type="password" minlength="8" autocomplete="current-password" required></label><button class="primary" id="authSubmit" type="submit">Se connecter</button><button class="linkbutton" id="resetPassword" type="button">Mot de passe oublié ?</button></form></div>
@@ -70,12 +70,32 @@ const codes={
  'Ménage':['81.21Z','81.21Y'],
  'Bricolage':['43.39Z','43.35Y','43.32A','43.32G'],
  'Jardinage':['81.30Z','81.30Y'],
- 'Déménagement':['49.42Z','49.42Y']
+ 'Déménagement':['49.42Z','49.42Y'],
+ "Finitions intérieures":["43.31Z","43.32A","43.32B","43.33Z","43.34Z","43.39Z"],
+ "Restaurants":["56.10A","56.10B","56.10C"],
+ "Bars":["56.30Z"],
+ "Discothèques":["56.30Z","93.29Z"],
+ "Baby-sitter":["88.91A"],
+ "Écoles":["85.10Z","85.20Z","85.31Z","85.32Z"],
+ "Hammam":["96.04Z"],
+ "Sauna":["96.04Z"],
+ "Sports":["93.11Z","93.12Z","93.13Z","93.19Z","85.51Z"]
 };
 // Use the currently accepted NAF 2008 filter; keep NAF 2025 labels for later responses.
-const currentCodes={'Électricité':['43.21A'],'Plomberie':['43.22A'],'Ménage':['81.21Z'],'Bricolage':['43.39Z','43.32A'],'Jardinage':['81.30Z'],'Déménagement':['49.42Z']};
+const currentCodes={'Électricité':['43.21A'],'Plomberie':['43.22A'],'Ménage':['81.21Z'],'Bricolage':['43.39Z','43.32A'],'Jardinage':['81.30Z'],'Déménagement':['49.42Z'],
+ "Finitions intérieures":["43.31Z","43.32A","43.32B","43.33Z","43.34Z","43.39Z"],
+ "Restaurants":["56.10A","56.10B","56.10C"],
+ "Bars":["56.30Z"],
+ "Discothèques":["56.30Z","93.29Z"],
+ "Baby-sitter":["88.91A"],
+ "Écoles":["85.10Z","85.20Z","85.31Z","85.32Z"],
+ "Hammam":["96.04Z"],
+ "Sauna":["96.04Z"],
+ "Sports":["93.11Z","93.12Z","93.13Z","93.19Z","85.51Z"]
+};
 const labels={
- '43.21A':'Installation électrique dans les locaux','43.21G':'Installation électrique dans les locaux','43.22A':'Installation d’eau et de gaz','43.22G':'Installation d’eau et de gaz','81.21Z':'Nettoyage courant des bâtiments','81.21Y':'Nettoyage courant des bâtiments','43.39Z':'Autres travaux de finition','43.35Y':'Autres travaux de finition','43.32A':'Menuiserie bois et PVC','43.32G':'Menuiserie bois et PVC','81.30Z':'Aménagement paysager','81.30Y':'Aménagement paysager','49.42Z':'Services de déménagement','49.42Y':'Services de déménagement'
+ '43.21A':'Installation électrique dans les locaux','43.21G':'Installation électrique dans les locaux','43.22A':'Installation d’eau et de gaz','43.22G':'Installation d’eau et de gaz','81.21Z':'Nettoyage courant des bâtiments','81.21Y':'Nettoyage courant des bâtiments','43.39Z':'Autres travaux de finition','43.35Y':'Autres travaux de finition','43.32A':'Menuiserie bois et PVC','43.32G':'Menuiserie bois et PVC','81.30Z':'Aménagement paysager','81.30Y':'Aménagement paysager','49.42Z':'Services de déménagement','49.42Y':'Services de déménagement',
+ "43.31Z":"Travaux de plâtrerie","43.32B":"Menuiserie métallique et serrurerie","43.33Z":"Revêtements de sols et murs","43.34Z":"Peinture et vitrerie","56.10A":"Restauration traditionnelle","56.10B":"Cafétérias et libre-service","56.10C":"Restauration rapide","56.30Z":"Débits de boissons","93.29Z":"Activités récréatives et de loisirs","88.91A":"Accueil et garde de jeunes enfants","85.10Z":"Enseignement préprimaire","85.20Z":"Enseignement primaire","85.31Z":"Enseignement secondaire général","85.32Z":"Enseignement secondaire technique ou professionnel","96.04Z":"Entretien corporel et bien-être","93.11Z":"Installations sportives","93.12Z":"Clubs de sports","93.13Z":"Centres de culture physique","93.19Z":"Autres activités liées au sport","85.51Z":"Cours de sports et loisirs"
 };
 const normal=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const departments=Object.fromEntries([
@@ -101,7 +121,7 @@ function distance(lat1,lon1,lat2,lon2){
 function makeParams(category,loc,page=1){
  if(!loc)throw new Error('Choisissez une commune, un code postal ou un département.');
  if(category&&!Object.hasOwn(codes,category))throw new Error('Catégorie inconnue.');
- const p=new URLSearchParams({activite_principale:(category?currentCodes[category]:Object.values(currentCodes).flat()).join(','),etat_administratif:'A',per_page:'20',page:String(Math.max(1,Math.trunc(page))),limite_matching_etablissements:'10'});
+ const p=new URLSearchParams({activite_principale:(category?currentCodes[category]:[...new Set(Object.values(currentCodes).flat())]).join(','),etat_administratif:'A',per_page:'20',page:String(Math.max(1,Math.trunc(page))),limite_matching_etablissements:'10'});
  if(loc.kind==='radius'){p.set('lat',loc.lat);p.set('long',loc.lon);p.set('radius',loc.radius);}
  else if(loc.kind==='commune')p.set('code_commune',loc.code);
  else if(loc.kind==='postal')p.set('code_postal',loc.value);
@@ -128,7 +148,20 @@ function mapCoordinates(lat,lon){
  const a=Number(lat),b=Number(lon);if(!Number.isFinite(a)||!Number.isFinite(b)||Math.abs(a)>90||Math.abs(b)>180||(a===0&&b===0))return null;
  return {lat:Number(a.toFixed(3)),lon:Number(b.toFixed(3))};
 }
+function serviceMatch(category,r,local){
+ const terms=normal([r.nom_complet,r.nom_raison_sociale,local.nom_commercial,...(Array.isArray(local.liste_enseignes)?local.liste_enseignes:[])].filter(x=>typeof x==='string').join(' '));
+ const rules={
+  'Discothèques':[/\b(discotheque|nightclub|night club|dancing|boite de nuit|disco)\b/,'Discothèque ou club de nuit'],
+  'Hammam':[/\b(hammam|hamam|bain turc|bains turcs)\b/,'Hammam'],
+  'Sauna':[/\b(sauna|saunas)\b/,'Sauna'],
+  'Baby-sitter':[/\b(baby sitter|babysitter|baby sitting|babysitting|garde d enfants|nounou)\b/,'Garde d’enfants à domicile']
+ };
+ const rule=rules[category];if(!rule)return{matchRank:0,serviceHint:category==='Bars'?'Type de débit de boissons à confirmer (bar, café ou club).':''};
+ const matches=rule[0].test(terms);
+ return{matchRank:matches?0:1,serviceHint:matches?rule[1]+' évoqué par le nom ou l’enseigne ; service à vérifier.':rule[1]+' non confirmé — activité apparentée selon le code APE.'};
+}
 function extract(data,category,loc){
+ if(category==='Écoles')return extractSchools(data,loc);
  const valid=new Set(category?codes[category]:Object.values(codes).flat()),items=[],seen=new Set();
  for(const r of Array.isArray(data?.results)?data.results:[]){
   if(!r||r.etat_administratif!=='A'||!isPublic(r.statut_diffusion_unite_legale||r.statut_diffusion))continue;
@@ -142,15 +175,43 @@ function extract(data,category,loc){
   const local=eligible[0];if(!local)continue;
   const city=text(local.libelle_commune),postcode=text(local.code_postal),siret=text(local.siret);
   if(!city||!/^\d{5}$/.test(postcode)||!/^\d{14}$/.test(siret))continue;
-  seen.add(siren);items.push({siren,siret,name,city,postcode,activity:labels[main]||main,ape:main,allowInvitation:r.opposition_diffusion_commerciale===false,distance:loc.kind==='radius'?distance(loc.lat,loc.lon,local.latitude,local.longitude):null,mapPoint:(local.statut_diffusion_etablissement||local.statut_diffusion)==='O'?mapCoordinates(local.latitude,local.longitude):null});
+  seen.add(siren);items.push({siren,siret,name,city,postcode,activity:labels[main]||main,ape:main,...serviceMatch(category,r,local),allowInvitation:r.opposition_diffusion_commerciale===false,distance:loc.kind==='radius'?distance(loc.lat,loc.lon,local.latitude,local.longitude):null,mapPoint:(local.statut_diffusion_etablissement||local.statut_diffusion)==='O'&&!(category==='Baby-sitter'&&r.complements?.est_entrepreneur_individuel!==false)?mapCoordinates(local.latitude,local.longitude):null});
  }
- if(loc.kind==='radius')items.sort((a,b)=>a.distance-b.distance);
+ items.sort((a,b)=>a.matchRank-b.matchRank||(loc.kind==='radius'?a.distance-b.distance:0));
  return {items,totalPages:Math.max(1,Math.min(500,Number(data?.total_pages)||1))};
 }
-function url(category,loc,page){return 'https://recherche-entreprises.api.gouv.fr/'+(loc.kind==='radius'?'near_point':'search')+'?'+makeParams(category,loc,page).toString()}
-function companyUrl(item){return 'https://annuaire-entreprises.data.gouv.fr/entreprise/'+encodeURIComponent(item.siren)}
+const schoolBase='https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-annuaire-education/records';
+function schoolUrl(loc,page=1){
+ const esc=s=>"'"+String(s).replace(/'/g,"''")+"'";
+ const conditions=["etat='OUVERT'","type_etablissement in ('Ecole','École','Collège','Lycée')"];
+ let sort='nom_etablissement';
+ if(loc.kind==='radius'){
+  if(!Number.isFinite(loc.lat)||!Number.isFinite(loc.lon)||![5,10,20,30,50].includes(loc.radius))throw Error('Zone invalide');
+  const point="GEOM'POINT("+loc.lon+" "+loc.lat+")'";
+  conditions.push('within_distance(position, '+point+', '+loc.radius+' km)');sort='distance(position, '+point+')';
+ }else if(loc.kind==='department')conditions.push('code_departement='+esc(loc.value.padStart(3,'0')));
+ else if(loc.kind==='commune')conditions.push('code_commune='+esc(loc.code));
+ else if(loc.kind==='postal')conditions.push('code_postal='+esc(loc.value));
+ else if(loc.kind==='city')conditions.push('nom_commune='+esc(loc.value));
+ const p=new URLSearchParams({select:'identifiant_de_l_etablissement,nom_etablissement,type_etablissement,statut_public_prive,nom_commune,code_postal,position,etat',where:conditions.join(' AND '),limit:'20',offset:String((Math.max(1,Math.min(500,Math.trunc(page)))-1)*20),order_by:sort});
+ return schoolBase+'?'+p;
+}
+function extractSchools(data,loc){
+ const items=[],seen=new Set();
+ for(const r of Array.isArray(data?.results)?data.results:[]){
+  const uai=text(r.identifiant_de_l_etablissement),name=text(r.nom_etablissement),city=text(r.nom_commune),postcode=text(r.code_postal);
+  if(!/^[0-9]{7}[A-Z]$/.test(uai)||!name||!city||!/^\d{5}$/.test(postcode)||r.etat!=='OUVERT'||seen.has(uai))continue;
+  const lat=r.position?.lat,lon=r.position?.lon,d=loc.kind==='radius'?distance(loc.lat,loc.lon,lat,lon):null;
+  if(loc.kind==='radius'&&d>loc.radius)continue;
+  seen.add(uai);items.push({source:'education',uai,name,city,postcode,activity:[text(r.type_etablissement),text(r.statut_public_prive)].filter(Boolean).join(' · '),distance:d,mapPoint:mapCoordinates(lat,lon),allowInvitation:false,serviceHint:'',matchRank:0});
+ }
+ if(loc.kind==='radius')items.sort((a,b)=>a.distance-b.distance);
+ return {items,totalPages:Math.max(1,Math.min(500,Math.ceil((Number(data?.total_count)||0)/20)))};
+}
+function url(category,loc,page){if(category==='Écoles')return schoolUrl(loc,page);return 'https://recherche-entreprises.api.gouv.fr/'+(loc.kind==='radius'?'near_point':'search')+'?'+makeParams(category,loc,page).toString()}
+function companyUrl(item){if(item.source==='education')return 'https://data.education.gouv.fr/explore/dataset/fr-en-annuaire-education/table/?q='+encodeURIComponent(item.uai);return 'https://annuaire-entreprises.data.gouv.fr/entreprise/'+encodeURIComponent(item.siren)}
 function contactUrl(item){return 'https://www.google.com/search?'+new URLSearchParams({q:item.name+' '+item.city+' '+item.postcode+' contact professionnel'}).toString()}
-return{codes,parseLocation,makeParams,extract,url,companyUrl,contactUrl,distance,normal,departments,mapCoordinates};
+return{codes,parseLocation,makeParams,extract,url,companyUrl,contactUrl,distance,normal,departments,mapCoordinates,schoolUrl,extractSchools,serviceMatch};
 });
 
 /* Commune suggestions using public geographic reference data, no GPS. */
@@ -197,7 +258,7 @@ return {suggest,commune,lookupPartner,normal};
 window.addEventListener("DOMContentLoaded",()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const categories=[['Électricité','⚡'],['Plomberie','🔧'],['Ménage','🧹'],['Bricolage','🛠️'],['Jardinage','🌿'],['Déménagement','📦']];
+const categories=[['Électricité','⚡'],['Plomberie','🔧'],['Ménage','🧹'],['Bricolage','🛠️'],['Jardinage','🌿'],['Déménagement','📦'],['Finitions intérieures','🎨'],['Restaurants','🍽️'],['Bars','☕'],['Discothèques','🎵'],['Baby-sitter','🧸'],['Écoles','🏫'],['Hammam','♨️'],['Sauna','🌡️'],['Sports','🏃']];
 const labels={pending:'En attente',quoted:'Proposition reçue',accepted:'Proposition acceptée',declined:'Refusée',cancelled:'Annulée'};
 let db=null, user=null, profile=null, mode='login', selectedProvider=null, recovery=false, refreshToken=0;
 function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
@@ -317,6 +378,24 @@ gpsButton.onclick=()=>{
 
 let directorySequence=0,directoryAbort=null,directoryCurrent=null,directoryTimer=null;
 const directoryCache=new Map();
+function updateCategoryNotice(cat){
+ const el=$('categoryNotice');el.replaceChildren();el.hidden=false;
+ const notices={
+ 'Finitions intérieures':'Peinture, plâtrerie, sols, revêtements, menuiserie et autres travaux de finition.',
+ 'Restaurants':'Restauration traditionnelle, libre-service et restauration rapide. Horaires, menus et réservations à vérifier auprès de l’établissement.',
+ 'Bars':'Les codes APE peuvent couvrir les bars, cafés et établissements de nuit. Horaires et type de lieu à confirmer.',
+ 'Discothèques':'Les résultats incluent des activités apparentées (débits de boissons ou loisirs). Les noms évoquant une discothèque sont prioritaires ; le type de lieu reste à confirmer.',
+ 'Baby-sitter':'Prestataires de garde d’enfants, crèches et assistantes maternelles enregistrés. La garde à domicile, les qualifications, les références et les conditions d’accueil sont à vérifier. Les repères privés ne sont pas affichés pour les indépendants.',
+ 'Écoles':'Écoles, collèges et lycées ouverts, publics et privés, issus de l’annuaire de l’Éducation nationale.',
+ 'Hammam':'Les établissements de bien-être apparentés sont affichés, avec priorité aux noms évoquant un hammam. La présence d’un hammam reste à confirmer.',
+ 'Sauna':'Les établissements de bien-être apparentés sont affichés, avec priorité aux noms évoquant un sauna. La présence d’un sauna reste à confirmer.',
+ 'Sports':'Clubs, salles de sport, équipements et cours sportifs. Disciplines, installations et horaires à confirmer.'
+ };
+ if(!notices[cat]){el.hidden=true;return}
+ el.append(node('span',notices[cat]));
+ if(cat==='Écoles'){const a=node('a',' Annuaire officiel de l’Éducation');a.href='https://data.education.gouv.fr/pages/recherche-etablissement/';a.target='_blank';a.rel='noopener noreferrer';el.append(a)}
+}
+
 let publicMapItems=[],partnerMapItems=[],mapSearchLoc=null;
 function scheduleSearch(){
  loadProviders().catch(err=>notify(errorText(err)));
@@ -327,6 +406,7 @@ function scheduleSearch(){
 async function searchDirectory(page=1){
  const generation=++directorySequence;directoryAbort?.abort();directoryAbort=null;
  const cat=$('category').value,loc=currentLocation();
+ updateCategoryNotice(cat);
  const status=$('directoryStatus'),target=$('directoryResults'),controls=$('directoryControls');
  target.replaceChildren();controls.hidden=true;publicMapItems=[];mapSearchLoc=loc;refreshMapIfVisible();
  if(!loc){status.textContent='Saisissez une commune, un code postal à 5 chiffres, un département ou « France entière ».';return}
@@ -347,8 +427,8 @@ async function searchDirectory(page=1){
    }finally{clearTimeout(timeout)}
   }
   if(generation!==directorySequence)return;
-  const {items,totalPages}=data.result;publicMapItems=items;mapSearchLoc=loc;
-  status.textContent=items.length?items.length+' entreprise(s) affichée(s) — '+(loc.kind==='department'?'département '+loc.value:loc.kind==='radius'?loc.value+' · rayon '+loc.radius+' km':loc.value)+'. Coordonnées et disponibilité non vérifiées.':'Aucune entreprise active et diffusable sur cette page dans ce périmètre. Essayez la page suivante ou élargissez la recherche.';
+  const {items,totalPages}=data.result;publicMapItems=items;mapSearchLoc=loc;const school=cat==='Écoles';
+  status.textContent=items.length?items.length+(school?' établissement(s) scolaire(s) affiché(s) — ':' entreprise(s) affichée(s) — ')+(loc.kind==='department'?'département '+loc.value:loc.kind==='radius'?loc.value+' · rayon '+loc.radius+' km':loc.value)+(school?'. Source : annuaire de l’Éducation nationale.':'. Coordonnées et disponibilité non vérifiées.'):(school?'Aucun établissement scolaire ouvert trouvé dans ce périmètre. Élargissez la recherche.':'Aucune entreprise active et diffusable sur cette page dans ce périmètre. Essayez la page suivante ou élargissez la recherche.');
   for(const item of items){
    const card=node('article',undefined,'card directory-card'),head=node('div',undefined,'cardhead'),avatar=node('div','E','avatar'),info=node('div');
    info.append(node('h3',item.name),node('div',item.city+' '+item.postcode,'muted'));if(item.distance!=null)info.append(node('div',item.distance.toFixed(1).replace('.',',')+' km à vol d’oiseau','distance-label'));head.append(avatar,info);
@@ -356,13 +436,13 @@ async function searchDirectory(page=1){
    official.href=directory.companyUrl(item);contact.href=directory.contactUrl(item);
    for(const a of [official,contact]){a.target='_blank';a.rel='noopener noreferrer'}
    invite.type='button';invite.onclick=async()=>{const phrase='Bonjour, découvrez HelpNow pour présenter gratuitement votre activité et recevoir des demandes de devis : '+location.origin+location.pathname;try{if(navigator.share){await navigator.share({title:'Invitation HelpNow',text:phrase})}else if(navigator.clipboard){await navigator.clipboard.writeText(phrase);notify('Invitation copiée. À vous de choisir le destinataire.')}else{notify('Partagez le lien HelpNow à ce professionnel.')}}catch(e){if(e.name!=='AbortError')notify('Le partage a échoué. Vous pouvez partager le lien HelpNow.') } };
-   actions.append(contact,official);if(item.allowInvitation)actions.append(invite);card.append(head,node('span','Annuaire public · partenariat non vérifié','badge external'),node('p',item.activity),node('p','SIREN '+item.siren+' · APE '+item.ape,'directory-meta'),actions);target.append(card)
+   actions.append(contact,official);if(item.allowInvitation)actions.append(invite);card.append(head,node('span',item.source==='education'?'Annuaire de l’Éducation nationale':'Annuaire public · partenariat non vérifié','badge external'),node('p',item.activity),node('p',item.source==='education'?'UAI '+item.uai:'SIREN '+item.siren+' · APE '+item.ape,'directory-meta'),...(item.serviceHint?[node('p',item.serviceHint,'service-info')]:[]),actions);target.append(card)
   }
   controls.hidden=totalPages<=1&&page===1;$('directoryPage').textContent='Page '+page+' / '+totalPages;$('directoryPrev').disabled=page<=1;$('directoryNext').disabled=page>=totalPages;refreshMapIfVisible();
  }catch(error){
   if(generation!==directorySequence)return;
   status.textContent=error.message==='QUOTA'?'L’annuaire public est temporairement saturé. Patientez avant de relancer.':'Annuaire temporairement indisponible. Relancez la recherche dans quelques instants.';
-  const link=node('a','Consulter l’Annuaire officiel des Entreprises','secondary');link.href='https://annuaire-entreprises.data.gouv.fr/';link.target='_blank';link.rel='noopener noreferrer';target.append(link)
+  const link=node('a','Consulter l’Annuaire officiel des Entreprises','secondary');link.href=cat==='Écoles'?'https://data.education.gouv.fr/pages/recherche-etablissement/':'https://annuaire-entreprises.data.gouv.fr/';if(cat==='Écoles')link.textContent='Consulter l’annuaire officiel des écoles';link.target='_blank';link.rel='noopener noreferrer';target.append(link)
  }
 }
 $('directoryPrev').onclick=()=>{if(directoryCurrent?.page>1)searchDirectory(directoryCurrent.page-1)};
@@ -374,6 +454,7 @@ let partnerGeneration=0;
 async function loadProviders(){
  const generation=++partnerGeneration;partnerMapItems=[];refreshMapIfVisible();
  const cat=$('category').value,loc=currentLocation();
+ updateCategoryNotice(cat);
  [...$('categories').children].forEach((el,i)=>el.classList.toggle('active',categories[i][0]===cat));
  if(!db)return;
  let query=db.from('providers').select('id,name,category,city,postcode,description').eq('approved',true).order('name').limit(100);
@@ -462,7 +543,8 @@ function mapPopup(group){
  const box=node('div',undefined,'map-popup');
  for(const {item,partner} of group){
   const card=node('article');
-  card.append(node('strong',item.name),node('small',item.city+' '+item.postcode),node('small',partner?'Partenaire HelpNow · centre de commune':'Annuaire public · emplacement arrondi'));
+  card.append(node('strong',item.name),node('small',item.city+' '+item.postcode),node('small',partner?'Partenaire HelpNow · centre de commune':item.source==='education'?'Annuaire de l’Éducation nationale · emplacement arrondi':'Annuaire public · emplacement arrondi'));
+  if(item.serviceHint)card.append(node('small',item.serviceHint));
   if(Number.isFinite(item.distance))card.append(node('small',item.distance.toFixed(1).replace('.',',')+' km à vol d’oiseau'));
   if(partner){const b=node('button','Demander un devis');b.type='button';b.onclick=()=>openQuote(item);card.append(b)}
   else{const a=node('a','Consulter la fiche officielle'),b=node('a','Rechercher les coordonnées');a.href=directory.companyUrl(item);b.href=directory.contactUrl(item);for(const l of [a,b]){l.target='_blank';l.rel='noopener noreferrer'}card.append(a,b)}
@@ -519,7 +601,7 @@ async function refreshMap(){
   }
   mapFitBounds=bounds;fitResultMap();
   if(!tileLayer){const url=window.HELPNOW_CONFIG?.tileUrl||'https://tile.openstreetmap.org/{z}/{x}/{y}.png';tileLayer=L.tileLayer(url,{maxZoom:16,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',crossOrigin:false});tileLayer.on('tileerror',()=>{if(mapMode)status.textContent='Le fond de carte est momentanément indisponible. La liste reste accessible.'});tileLayer.addTo(activeMap)}
-  const total=publicMapItems.length+partnerMapItems.length;status.textContent=markers.length+' entreprise(s) localisée(s) sur '+total+' résultat(s) affiché(s).'+(total>markers.length?' Certaines fiches n’ont pas de coordonnées exploitables.':'');
+  const total=publicMapItems.length+partnerMapItems.length;status.textContent=markers.length+' établissement(s) ou professionnel(s) localisé(s) sur '+total+' résultat(s) affiché(s).'+(total>markers.length?' Certaines fiches n’ont pas de coordonnées exploitables.':'');
  }catch(e){if(seq===mapPaintSeq&&mapMode){status.textContent='Carte indisponible pour le moment. La liste reste utilisable.';$('mapFit').disabled=false}}
 }
 function refreshMapIfVisible(){if(mapMode)refreshMap()}
