@@ -1,8 +1,12 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#155eef"><meta name="description" content="HelpNow, services de proximité."><title>HelpNow — Services de proximité</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css"><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script><script defer src="config.js"></script><script defer src="directory.js"></script><script defer src="app.js"></script></head>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#155eef"><meta name="description" content="HelpNow, services de proximité."><title>HelpNow — Services de proximité</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png"><style>:root{--blue:#155eef;--navy:#13284a;--ink:#172b4d;--muted:#667085;--line:#e4e9f2;--bg:#f6f8fc;--white:#fff}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:wait}[hidden]{display:none!important}.wrap{max-width:1120px;margin:auto;padding:0 24px}header{background:#fff;border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;justify-content:space-between;min-height:74px;gap:12px}.brand{font-size:25px;font-weight:850;letter-spacing:-1px;display:flex;align-items:center;gap:0}.brand>span:last-child{color:var(--blue)}.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--blue);color:white;margin-right:8px;font-size:21px}.nav{display:flex;align-items:center;gap:18px;font-size:14px;font-weight:650}.primary,.secondary,.outline,.tab{border:0;border-radius:11px;padding:12px 17px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}.primary{background:var(--blue);color:white;box-shadow:0 4px 12px #155eef20}.secondary,.outline{background:#eaf1ff;color:#1849a9}.beta{font-size:13px;font-weight:650;color:#52637d;margin:26px 0 12px;display:flex;align-items:center;gap:8px}.beta span{width:8px;height:8px;border-radius:50%;background:#df9c23}.hero{background:#eaf1ff;border-radius:24px;padding:40px 42px;display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:center;overflow:hidden}.hero h1{font-size:clamp(34px,4.7vw,57px);line-height:1.04;letter-spacing:-2px;margin:12px 0 16px}.hero h1 em{font-style:normal;color:var(--blue)}.hero p:not(.eyebrow){max-width:480px;color:#52637d;margin:0 0 24px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:1.4px;color:#2760cc}.hero-art{position:relative;min-height:250px;display:grid;place-items:center}.orbit{position:absolute;border:1px solid #b9d1ff;border-radius:50%;width:240px;height:240px}.o2{width:300px;height:300px;opacity:.65}.bigmark{width:138px;height:138px;border-radius:38px;display:grid;place-items:center;background:linear-gradient(145deg,#347aff,#155eef);color:white;font-size:88px;font-weight:850;box-shadow:0 20px 36px #155eef55;transform:rotate(-8deg)}.bigmark span{position:absolute;font-size:30px;right:13px;top:10px}.float{position:absolute;border:1px solid #d5e2ff;background:#fff;border-radius:15px;padding:12px 14px;box-shadow:0 8px 26px #173a7420;font-size:23px}.float span{font-size:13px;font-weight:700;margin-left:4px}.f1{left:0;top:26px}.f2{right:0;top:75px}.f3{left:15%;bottom:10px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:30px 0 12px}.sectionhead h2,h3{margin:0;font-size:23px;letter-spacing:-.5px}.sectionhead p,.muted{margin:3px 0;color:var(--muted);font-size:14px}.search,.panel,.card,.empty,.steps>div{background:white;border:1px solid var(--line);border-radius:16px;padding:20px}.search{display:grid;grid-template-columns:1fr 1.4fr auto;gap:12px;align-items:end}.form{display:grid;gap:14px;max-width:600px}label{display:grid;gap:6px;font-size:14px;font-weight:650}input,select,textarea{width:100%;border:1px solid #ccd5e2;background:white;border-radius:10px;padding:12px;color:var(--ink);min-width:0}textarea{min-height:100px;resize:vertical}.categories{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chip{padding:10px 13px;background:#fff;border:1px solid var(--line);border-radius:40px;color:var(--ink);font-weight:650}.chip.active{background:#eaf1ff;color:var(--blue);border-color:#b9d1ff}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.empty{grid-column:1/-1;color:var(--muted)}.card h3{font-size:18px;margin:0}.card p{color:#52637d;overflow-wrap:anywhere;white-space:pre-wrap}.card .primary{width:100%}.cardhead{display:flex;gap:12px;align-items:center}.avatar{width:46px;height:46px;border-radius:13px;background:#edf3ff;display:grid;place-items:center;font-size:23px;flex-shrink:0}.card .badge{display:inline-block;color:#176343;background:#e6f5ed;border-radius:30px;padding:4px 9px;font-size:12px;font-weight:700;margin-top:12px}.panel{margin-top:30px;padding:26px}.panel>.sectionhead{margin:0 0 16px}.tabs{display:flex;gap:8px;margin-bottom:16px}.tab{background:#f1f3f8;color:#52637d}.tab.active{background:#eaf1ff;color:#155eef}.linkbutton{border:0;background:transparent;color:var(--blue);text-align:left;padding:8px 0}.notice{background:#fff7e4;color:#79510f;border:1px solid #f3d9a0;border-radius:10px;padding:12px;margin:14px 0;font-size:14px}.profileheader{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel h3{font-size:19px;margin:24px 0 12px}.request{border:1px solid var(--line);border-radius:13px;padding:16px;margin:10px 0;overflow-wrap:anywhere}.request p{white-space:pre-wrap}.request .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.request .form{margin-top:12px}.request .badge{display:inline-block;padding:4px 9px;border-radius:30px;background:#eaf1ff;color:var(--blue);font-size:12px;font-weight:700}.how{margin:34px 0 46px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.steps b{display:grid;place-items:center;width:32px;height:32px;background:#eaf1ff;color:var(--blue);border-radius:50%;margin-bottom:10px}.steps strong{display:block}.steps p{color:var(--muted);font-size:14px;margin-bottom:0}footer{background:#fff;border-top:1px solid var(--line);padding:24px 0}footer p{font-size:13px;color:var(--muted)}dialog{width:min(95vw,520px);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 80px #13284a40}dialog::backdrop{background:#13284a90}dialog .sectionhead{margin:0}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:13px 20px;border-radius:12px;max-width:92vw;z-index:10;box-shadow:0 8px 30px #0003}
+@media(max-width:720px){.wrap{padding:0 15px}.nav{gap:10px}.nav>a:first-child{display:none}.brand{font-size:22px}.hero{grid-template-columns:1fr;padding:26px 22px}.hero-art{display:none}.search{grid-template-columns:1fr}.cards,.steps{grid-template-columns:1fr}.panel{padding:18px}.hero h1{letter-spacing:-1.3px}.sectionhead h2{font-size:21px}.nav button{font-size:12px;padding:8px}}
+
+.directory-head{margin-top:34px}.directory-notice{margin:0 0 14px;padding:13px 15px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--muted);font-size:14px}.directory-card{display:flex;flex-direction:column;gap:12px;min-width:0}.directory-card h3{overflow-wrap:anywhere}.directory-card .badge.external{color:#5c4d12;background:#f8efd2;align-self:start;margin:0}.directory-card .directory-meta{margin:0;font-size:13px;color:var(--muted)}.directory-actions{display:grid;gap:8px;margin-top:auto}.directory-actions a{width:100%;text-align:center}.directory-actions .invite{border:0;background:transparent;color:#1849a9;text-decoration:underline;text-underline-offset:3px;font-size:13px;padding:8px}.directory-controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:16px}.directory-source{font-size:12px;color:var(--muted);line-height:1.55}.directory-source a{text-decoration:underline}.directory-card .cardhead{align-items:flex-start}.directory-card .cardhead>div:last-child{min-width:0}.directory-card .avatar{background:#f2effe;color:#6144a5;font-size:19px;font-weight:800}.directory-card p{margin:0}
+</style><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script><script defer src="config.js"></script></head>
 <body><header><nav class="wrap"><a class="brand" href="#home"><span class="mark">H</span>Help<span>Now</span></a><div class="nav"><a href="#discover">Services</a><a href="#account" id="accountLink">Connexion</a><button type="button" class="outline" id="signout" hidden>Déconnexion</button></div></nav></header>
 <main class="wrap" id="home">
-<div class="beta"><span></span> Bêta V3 · Annuaire public et demandes de devis</div>
+<div class="beta"><span></span> Bêta V3.1 · Annuaire public et demandes de devis</div>
 <section class="hero"><div><p class="eyebrow">SERVICES DE PROXIMITÉ</p><h1>Un coup de main.<br><em>Tout près de chez vous.</em></h1><p>Trouvez des professionnels près de chez vous et demandez un devis aux partenaires HelpNow.</p><a class="primary" href="#discover">Trouver un professionnel <span>→</span></a></div><div class="hero-art" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="bigmark">H<span>+</span></div><div class="float f1">🔧 <span>Plomberie</span></div><div class="float f2">🌿 <span>Jardinage</span></div><div class="float f3">⚡ <span>Électricité</span></div></div></section>
 <div id="status" role="status" class="notice" hidden></div>
 <section id="discover"><div class="sectionhead"><div><h2>Que recherchez-vous ?</h2><p>Recherchez dans toute la France par métier, ville, code postal ou département.</p></div></div><form id="searchForm" class="search"><label>Service<select id="category"><option value="">Tous les services</option></select></label><label>Ville, code postal ou département<input id="location" placeholder="Ex. 78, Lyon ou France entière" maxlength="100"></label><button class="primary">Rechercher</button></form><div class="categories" id="categories"></div><div class="sectionhead"><h2>Partenaires HelpNow</h2><span id="resultsLabel" class="muted"></span></div><div id="providers" class="cards"><div class="empty">Connexion à la base de données requise.</div></div><div class="sectionhead directory-head"><div><h2>Annuaire des entreprises</h2><p>Entreprises recensées par les données publiques de l’État. Ces fiches ne sont pas reliées aux comptes HelpNow.</p></div></div><div id="directoryStatus" class="directory-notice" role="status">Indiquez une commune, un code postal, un département ou « France entière », puis lancez la recherche.</div><div id="directoryResults" class="cards"></div><div id="directoryControls" class="directory-controls" hidden><button type="button" class="secondary" id="directoryPrev">Précédent</button><span id="directoryPage" class="muted"></span><button type="button" class="secondary" id="directoryNext">Suivant</button></div><p class="directory-source">Source : <a href="https://www.data.gouv.fr/dataservices/api-recherche-dentreprises" target="_blank" rel="noopener noreferrer">API Recherche d’entreprises (data.gouv.fr)</a>. Les données sont indicatives : aucune disponibilité, qualification, garantie ou note n’est vérifiée par HelpNow. Les coordonnées directes ne sont pas fournies par cette source.</p></section>
@@ -16,4 +20,229 @@
 <h3 id="requestsHeading">Mes demandes</h3><div id="requests"></div></div></section>
 <section class="how"><h2>Comment ça marche ?</h2><div class="steps"><div><b>1</b><strong>Choisissez un service</strong><p>Recherchez un professionnel par activité ou lieu.</p></div><div><b>2</b><strong>Demandez un devis</strong><p>Échangez un devis avec un partenaire HelpNow, ou consultez les coordonnées publiques d’une entreprise.</p></div><div><b>3</b><strong>Recevez une proposition</strong><p>Le partenaire HelpNow répond et vous choisissez la suite.</p></div></div></section>
 </main><footer><div class="wrap"><strong>HelpNow</strong><p>Bêta de test. Aucun paiement, aucune réservation ferme. Les conditions et la politique de confidentialité seront à valider avant ouverture commerciale.</p><button class="secondary" id="install" type="button">Installer HelpNow</button></div></footer>
-<dialog id="quoteDialog"><form id="quoteForm" class="form"><div class="sectionhead"><h2>Demander un devis</h2><button class="secondary" id="closeDialog" type="button">Fermer</button></div><p id="targetPro" class="muted"></p><label>Commune de la prestation<input id="quoteCity" minlength="2" maxlength="100" required></label><label>Votre besoin<textarea id="quoteDescription" minlength="10" maxlength="2000" required placeholder="Ex. remplacer une prise dans la cuisine. Pas d'adresse exacte ni de numéro de téléphone."></textarea></label><button class="primary">Envoyer la demande</button></form></dialog><div class="toast" id="toast" role="status" hidden></div></body></html>
+<dialog id="quoteDialog"><form id="quoteForm" class="form"><div class="sectionhead"><h2>Demander un devis</h2><button class="secondary" id="closeDialog" type="button">Fermer</button></div><p id="targetPro" class="muted"></p><label>Commune de la prestation<input id="quoteCity" minlength="2" maxlength="100" required></label><label>Votre besoin<textarea id="quoteDescription" minlength="10" maxlength="2000" required placeholder="Ex. remplacer une prise dans la cuisine. Pas d'adresse exacte ni de numéro de téléphone."></textarea></label><button class="primary">Envoyer la demande</button></form></dialog><div class="toast" id="toast" role="status" hidden></div><script>
+/* HelpNow: public company directory. No account data is transmitted, no results
+   are stored in Supabase, no private address or officer details are displayed. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.HelpNowDirectory=api})(typeof globalThis!=='undefined'?globalThis:this,function(){
+'use strict';
+const codes={
+ 'Électricité':['43.21A','43.21G'],
+ 'Plomberie':['43.22A','43.22G'],
+ 'Ménage':['81.21Z','81.21Y'],
+ 'Bricolage':['43.39Z','43.35Y','43.32A','43.32G'],
+ 'Jardinage':['81.30Z','81.30Y'],
+ 'Déménagement':['49.42Z','49.42Y']
+};
+// Use the currently accepted NAF 2008 filter; keep NAF 2025 labels for later responses.
+const currentCodes={'Électricité':['43.21A'],'Plomberie':['43.22A'],'Ménage':['81.21Z'],'Bricolage':['43.39Z','43.32A'],'Jardinage':['81.30Z'],'Déménagement':['49.42Z']};
+const labels={
+ '43.21A':'Installation électrique dans les locaux','43.21G':'Installation électrique dans les locaux','43.22A':'Installation d’eau et de gaz','43.22G':'Installation d’eau et de gaz','81.21Z':'Nettoyage courant des bâtiments','81.21Y':'Nettoyage courant des bâtiments','43.39Z':'Autres travaux de finition','43.35Y':'Autres travaux de finition','43.32A':'Menuiserie bois et PVC','43.32G':'Menuiserie bois et PVC','81.30Z':'Aménagement paysager','81.30Y':'Aménagement paysager','49.42Z':'Services de déménagement','49.42Y':'Services de déménagement'
+};
+const normal=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const departments=Object.fromEntries([
+ ['01','Ain'],['02','Aisne'],['03','Allier'],['04','Alpes-de-Haute-Provence'],['05','Hautes-Alpes'],['06','Alpes-Maritimes'],['07','Ardèche'],['08','Ardennes'],['09','Ariège'],['10','Aube'],['11','Aude'],['12','Aveyron'],['13','Bouches-du-Rhône'],['14','Calvados'],['15','Cantal'],['16','Charente'],['17','Charente-Maritime'],['18','Cher'],['19','Corrèze'],['2A','Corse-du-Sud'],['2B','Haute-Corse'],['21','Côte-d’Or'],['22','Côtes-d’Armor'],['23','Creuse'],['24','Dordogne'],['25','Doubs'],['26','Drôme'],['27','Eure'],['28','Eure-et-Loir'],['29','Finistère'],['30','Gard'],['31','Haute-Garonne'],['32','Gers'],['33','Gironde'],['34','Hérault'],['35','Ille-et-Vilaine'],['36','Indre'],['37','Indre-et-Loire'],['38','Isère'],['39','Jura'],['40','Landes'],['41','Loir-et-Cher'],['42','Loire'],['43','Haute-Loire'],['44','Loire-Atlantique'],['45','Loiret'],['46','Lot'],['47','Lot-et-Garonne'],['48','Lozère'],['49','Maine-et-Loire'],['50','Manche'],['51','Marne'],['52','Haute-Marne'],['53','Mayenne'],['54','Meurthe-et-Moselle'],['55','Meuse'],['56','Morbihan'],['57','Moselle'],['58','Nièvre'],['59','Nord'],['60','Oise'],['61','Orne'],['62','Pas-de-Calais'],['63','Puy-de-Dôme'],['64','Pyrénées-Atlantiques'],['65','Hautes-Pyrénées'],['66','Pyrénées-Orientales'],['67','Bas-Rhin'],['68','Haut-Rhin'],['69','Rhône'],['70','Haute-Saône'],['71','Saône-et-Loire'],['72','Sarthe'],['73','Savoie'],['74','Haute-Savoie'],['75','Paris'],['76','Seine-Maritime'],['77','Seine-et-Marne'],['78','Yvelines'],['79','Deux-Sèvres'],['80','Somme'],['81','Tarn'],['82','Tarn-et-Garonne'],['83','Var'],['84','Vaucluse'],['85','Vendée'],['86','Vienne'],['87','Haute-Vienne'],['88','Vosges'],['89','Yonne'],['90','Territoire de Belfort'],['91','Essonne'],['92','Hauts-de-Seine'],['93','Seine-Saint-Denis'],['94','Val-de-Marne'],['95','Val-d’Oise'],['971','Guadeloupe'],['972','Martinique'],['973','Guyane'],['974','La Réunion'],['976','Mayotte'],['975','Saint-Pierre-et-Miquelon'],['977','Saint-Barthélemy'],['978','Saint-Martin'],['986','Wallis-et-Futuna'],['987','Polynésie française'],['988','Nouvelle-Calédonie']
+].map(([code,name])=>[normal(name),code]));
+const text=s=>typeof s==='string'?s.trim():'';
+function parseLocation(value){
+ const t=text(value);
+ if(!t)return null;
+ if(['france','france entiere','toute la france','national'].includes(normal(t)))return{kind:'national',value:'France entière'};
+ if(Object.hasOwn(departments,normal(t)))return{kind:'department',value:departments[normal(t)]};
+ if(/^[0-9]{5}$/.test(t))return{kind:'postal',value:t};
+ if(/^(?:[0-9]{2}|97[1-8]|98[4-8]|2[AB])$/i.test(t))return{kind:'department',value:t.toUpperCase()};
+ if(/^[\p{L}\s'’.-]{2,100}$/u.test(t))return{kind:'city',value:t};
+ return null;
+}
+function makeParams(category,loc,page=1){
+ if(!loc)throw new Error('Choisissez une commune, un code postal ou un département.');
+ if(category&&!Object.hasOwn(codes,category))throw new Error('Catégorie inconnue.');
+ const p=new URLSearchParams({activite_principale:(category?currentCodes[category]:Object.values(currentCodes).flat()).join(','),etat_administratif:'A',per_page:'20',page:String(Math.max(1,Math.trunc(page))),limite_matching_etablissements:'10'});
+ if(loc.kind==='postal')p.set('code_postal',loc.value);
+ else if(loc.kind==='department')p.set('departement',loc.value);
+ else if(loc.kind==='city')p.set('q',loc.value);
+ return p;
+}
+function locate(est,loc){
+ const postcode=text(est.code_postal),city=text(est.libelle_commune),department=text(est.departement).toUpperCase();
+ if(loc.kind==='national')return true;
+ if(loc.kind==='postal')return postcode===loc.value;
+ if(loc.kind==='department'){
+  if(department)return department===loc.value;
+  if(loc.value==='2A'||loc.value==='2B')return text(est.commune).toUpperCase().startsWith(loc.value);
+  return postcode.startsWith(loc.value);
+ }
+ return normal(city)===normal(loc.value);
+}
+const isPublic=s=>!['P','N'].includes(String(s||'').toUpperCase());
+function extract(data,category,loc){
+ const valid=new Set(category?codes[category]:Object.values(codes).flat()),items=[],seen=new Set();
+ for(const r of Array.isArray(data?.results)?data.results:[]){
+  if(!r||r.etat_administratif!=='A'||!isPublic(r.statut_diffusion_unite_legale||r.statut_diffusion))continue;
+  const siren=text(r.siren),name=text(r.nom_complet)||text(r.nom_raison_sociale);
+  if(!/^\d{9}$/.test(siren)||!name||/prot[eé]g[eé]|non.diffus/i.test(name)||seen.has(siren))continue;
+  const main=text(r.activite_principale).toUpperCase();
+  if(!valid.has(main))continue;
+  const establishments=[...(Array.isArray(r.matching_etablissements)?r.matching_etablissements:[]),r.siege].filter(Boolean);
+  const local=establishments.find(e=>e.etat_administratif==='A'&&isPublic(e.statut_diffusion_etablissement||e.statut_diffusion)&&locate(e,loc)&&(!text(e.activite_principale)||valid.has(text(e.activite_principale).toUpperCase())));
+  if(!local)continue;
+  const city=text(local.libelle_commune),postcode=text(local.code_postal),siret=text(local.siret);
+  if(!city||!/^\d{5}$/.test(postcode)||!/^\d{14}$/.test(siret))continue;
+  seen.add(siren);items.push({siren,siret,name,city,postcode,activity:labels[main]||main,ape:main,allowInvitation:r.opposition_diffusion_commerciale===false});
+ }
+ return {items,totalPages:Math.max(1,Math.min(500,Number(data?.total_pages)||1))};
+}
+function url(category,loc,page){return 'https://recherche-entreprises.api.gouv.fr/search?'+makeParams(category,loc,page).toString()}
+function companyUrl(item){return 'https://annuaire-entreprises.data.gouv.fr/entreprise/'+encodeURIComponent(item.siren)}
+function contactUrl(item){return 'https://www.google.com/search?'+new URLSearchParams({q:item.name+' '+item.city+' '+item.postcode+' contact professionnel'}).toString()}
+return{codes,parseLocation,makeParams,extract,url,companyUrl,contactUrl};
+});
+
+window.addEventListener("DOMContentLoaded",()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const categories=[['Électricité','⚡'],['Plomberie','🔧'],['Ménage','🧹'],['Bricolage','🛠️'],['Jardinage','🌿'],['Déménagement','📦']];
+const labels={pending:'En attente',quoted:'Proposition reçue',accepted:'Proposition acceptée',declined:'Refusée',cancelled:'Annulée'};
+let db=null, user=null, profile=null, mode='login', selectedProvider=null, recovery=false, refreshToken=0;
+function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+function notify(text){$('toast').textContent=text;$('toast').hidden=false;clearTimeout(notify.timer);notify.timer=setTimeout(()=>$('toast').hidden=true,6500)}
+function notice(text){$('status').textContent=text;$('status').hidden=!text}
+function empty(target,text){target.replaceChildren(node('div',text,'empty'))}
+function errorText(error){const m=String(error?.message||'');if(/invalid login credentials/i.test(m))return 'Identifiants incorrects.';if(/email not confirmed/i.test(m))return 'Confirmez votre e-mail avant de vous connecter.';if(/email.*not authorized|rate limit/i.test(m))return 'Envoi e-mail limité par Supabase : contactez le responsable de la bêta.';if(/fetch|network/i.test(m))return 'Connexion réseau indisponible.';return 'Action impossible : '+(m||'réessayez.')}
+async function run(button,fn){if(!db){notify('La base de données doit être configurée par le responsable de HelpNow.');return}if(button?.disabled)return;if(button)button.disabled=true;try{await fn()}catch(e){notify(errorText(e))}finally{if(button)button.disabled=false}}
+function check(result){if(result.error)throw result.error;return result.data}
+function addOption(select,value){const opt=node('option',value);opt.value=value;select.append(opt)}
+for(const [cat,emoji] of categories){addOption($('category'),cat);addOption($('proCategory'),cat);const b=node('button',emoji+' '+cat,'chip');b.type='button';b.onclick=()=>{$('category').value=$('category').value===cat?'':cat;scheduleSearch()};$('categories').append(b)}
+function authMode(next){mode=next;const signup=next==='signup';$('loginTab').classList.toggle('active',!signup);$('signupTab').classList.toggle('active',signup);$('nameField').hidden=$('roleField').hidden=!signup;$('name').required=signup;$('password').autocomplete=signup?'new-password':'current-password';$('authSubmit').textContent=signup?'Créer mon compte':'Se connecter';$('resetPassword').hidden=signup}
+$('loginTab').onclick=()=>authMode('login');$('signupTab').onclick=()=>authMode('signup');
+const redirectTo=location.origin+location.pathname;
+$('authForm').onsubmit=e=>{e.preventDefault();run($('authSubmit'),async()=>{const email=$('email').value.trim(),password=$('password').value;if(mode==='signup'){const data=check(await db.auth.signUp({email,password,options:{emailRedirectTo:redirectTo,data:{role:$('role').value,name:$('name').value.trim()}}}));notify(data.session?'Compte créé.':'Si votre adresse est admissible, vérifiez votre e-mail pour confirmer le compte.')}else{check(await db.auth.signInWithPassword({email,password}));notify('Connexion réussie.')} $('password').value=''})};
+$('resetPassword').onclick=()=>run($('resetPassword'),async()=>{if(!$('email').checkValidity()){$('email').reportValidity();return}check(await db.auth.resetPasswordForEmail($('email').value.trim(),{redirectTo}));notify('Si le compte existe, un lien de réinitialisation sera envoyé.')});
+$('recoveryForm').onsubmit=e=>{e.preventDefault();run(e.submitter,async()=>{check(await db.auth.updateUser({password:$('newPassword').value}));recovery=false;$('newPassword').value='';notify('Mot de passe mis à jour.');await refreshSession()})};
+$('signout').onclick=()=>run($('signout'),async()=>{check(await db.auth.signOut());notify('Déconnecté.');await refreshSession()});
+$('refresh').onclick=()=>run($('refresh'),refreshSession);
+const directory=window.HelpNowDirectory;
+let directorySequence=0,directoryAbort=null,directoryCurrent=null,directoryTimer=null;
+const directoryCache=new Map();
+function scheduleSearch(){
+ loadProviders().catch(err=>notify(errorText(err)));
+ clearTimeout(directoryTimer);
+ // No API calls while typing. A selected search or submit is debounced.
+ directoryTimer=setTimeout(()=>searchDirectory(1),450);
+}
+async function searchDirectory(page=1){
+ const generation=++directorySequence;directoryAbort?.abort();directoryAbort=null;
+ const cat=$('category').value,raw=$('location').value.trim(),loc=directory.parseLocation(raw||'France entière');
+ const status=$('directoryStatus'),target=$('directoryResults'),controls=$('directoryControls');
+ target.replaceChildren();controls.hidden=true;
+ if(!loc){status.textContent='Saisissez une commune, un code postal à 5 chiffres, un département ou « France entière ».';return}
+ directoryCurrent={cat,loc,page};const requestUrl=directory.url(cat,loc,page);
+ status.textContent='Recherche dans l’annuaire public…';
+ try{
+  let data=directoryCache.get(requestUrl);
+  if(!data||Date.now()-data.time>120000){
+   const controller=new AbortController();directoryAbort=controller;
+   const timeout=setTimeout(()=>controller.abort(),12000);
+   try{
+    const response=await fetch(requestUrl,{signal:controller.signal,headers:{Accept:'application/json'},credentials:'omit',referrerPolicy:'no-referrer'});
+    if(response.status===429)throw new Error('QUOTA');
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    const rawData=await response.json();if(!Array.isArray(rawData?.results))throw new Error('Format API inattendu');
+    data={time:Date.now(),result:directory.extract(rawData,cat,loc)};directoryCache.set(requestUrl,data);
+    if(directoryCache.size>25)directoryCache.delete(directoryCache.keys().next().value);
+   }finally{clearTimeout(timeout)}
+  }
+  if(generation!==directorySequence)return;
+  const {items,totalPages}=data.result;
+  status.textContent=items.length?items.length+' entreprise(s) affichée(s) — '+(loc.kind==='department'?'département '+loc.value:loc.value)+'. Coordonnées et disponibilité non vérifiées.':'Aucune entreprise active et diffusable correspondant exactement au lieu sur cette page. Essayez la page suivante ou un code postal proche.';
+  for(const item of items){
+   const card=node('article',undefined,'card directory-card'),head=node('div',undefined,'cardhead'),avatar=node('div','E','avatar'),info=node('div');
+   info.append(node('h3',item.name),node('div',item.city+' '+item.postcode,'muted'));head.append(avatar,info);
+   const actions=node('div',undefined,'directory-actions'),official=node('a','Consulter la fiche officielle','secondary'),contact=node('a','Rechercher les coordonnées','primary'),invite=node('button','Partager une invitation à HelpNow','invite');
+   official.href=directory.companyUrl(item);contact.href=directory.contactUrl(item);
+   for(const a of [official,contact]){a.target='_blank';a.rel='noopener noreferrer'}
+   invite.type='button';invite.onclick=async()=>{const phrase='Bonjour, découvrez HelpNow pour présenter gratuitement votre activité et recevoir des demandes de devis : '+location.origin+location.pathname;try{if(navigator.share){await navigator.share({title:'Invitation HelpNow',text:phrase})}else if(navigator.clipboard){await navigator.clipboard.writeText(phrase);notify('Invitation copiée. À vous de choisir le destinataire.')}else{notify('Partagez le lien HelpNow à ce professionnel.')}}catch(e){if(e.name!=='AbortError')notify('Le partage a échoué. Vous pouvez partager le lien HelpNow.') } };
+   actions.append(contact,official);if(item.allowInvitation)actions.append(invite);card.append(head,node('span','Annuaire public · partenariat non vérifié','badge external'),node('p',item.activity),node('p','SIREN '+item.siren+' · APE '+item.ape,'directory-meta'),actions);target.append(card)
+  }
+  controls.hidden=totalPages<=1&&page===1;$('directoryPage').textContent='Page '+page+' / '+totalPages;$('directoryPrev').disabled=page<=1;$('directoryNext').disabled=page>=totalPages;
+ }catch(error){
+  if(generation!==directorySequence)return;
+  status.textContent=error.message==='QUOTA'?'L’annuaire public est temporairement saturé. Patientez avant de relancer.':'Annuaire temporairement indisponible. Relancez la recherche dans quelques instants.';
+  const link=node('a','Consulter l’Annuaire officiel des Entreprises','secondary');link.href='https://annuaire-entreprises.data.gouv.fr/';link.target='_blank';link.rel='noopener noreferrer';target.append(link)
+ }
+}
+$('directoryPrev').onclick=()=>{if(directoryCurrent?.page>1)searchDirectory(directoryCurrent.page-1)};
+$('directoryNext').onclick=()=>{if(directoryCurrent)searchDirectory(directoryCurrent.page+1)};
+
+$('searchForm').onsubmit=e=>{e.preventDefault();scheduleSearch()};
+$('category').onchange=()=>scheduleSearch();
+async function loadProviders(){
+ const cat=$('category').value,loc=directory.parseLocation($('location').value.trim());
+ [...$('categories').children].forEach((el,i)=>el.classList.toggle('active',categories[i][0]===cat));
+ if(!db)return;
+ let query=db.from('providers').select('id,name,category,city,postcode,description').eq('approved',true).order('name').limit(100);
+ if(cat)query=query.eq('category',cat);
+ // Supabase partners use city, postal code or department prefix; national is unfiltered.
+ if(loc?.kind==='postal')query=query.eq('postcode',loc.value);
+ else if(loc?.kind==='department')query=query.ilike('postcode',(loc.value==='2A'||loc.value==='2B'?'20':loc.value)+'%');
+ else if(loc?.kind==='city'){const safe=loc.value.replace(/[^\p{L}\p{N}\s'’\-]/gu,'').trim();if(safe)query=query.ilike('city','%'+safe+'%')}
+ const rows=check(await query);$('resultsLabel').textContent=rows.length+' résultat(s)'+(rows.length===100?' · 100 premiers':'');
+ $('providers').replaceChildren();if(!rows.length){empty($('providers'),'Aucun partenaire HelpNow inscrit avec ces critères. Consultez l’annuaire public ci-dessous.');return}
+ for(const p of rows){
+   const card=node('article',undefined,'card'),head=node('div',undefined,'cardhead'),avatar=node('div',categories.find(c=>c[0]===p.category)?.[1]||'🛠️','avatar'),info=node('div');
+   info.append(node('h3',p.name),node('div',p.category+' · '+p.city+' '+p.postcode,'muted'));head.append(avatar,info);
+   const button=node('button','Demander un devis','primary');button.type='button';button.onclick=()=>openQuote(p);
+   card.append(head,node('span','Partenaire HelpNow','badge'),node('p',p.description),button);$('providers').append(card)
+ }
+}
+function openQuote(p){if(!user){notify('Connectez-vous avec un compte particulier.');location.hash='account';return}if(profile?.role!=='client'){notify('Les demandes sont réservées aux comptes particuliers.');return}selectedProvider=p;$('targetPro').textContent=p.name+' · '+p.category;$('quoteCity').value=p.city;$('quoteDescription').value='';$('quoteDialog').showModal()}
+$('closeDialog').onclick=()=>$('quoteDialog').close();
+$('quoteForm').onsubmit=e=>{e.preventDefault();run(e.submitter,async()=>{if(!selectedProvider||profile?.role!=='client')return;check(await db.from('requests').insert({client_id:user.id,provider_id:selectedProvider.id,city:$('quoteCity').value.trim(),description:$('quoteDescription').value.trim()}));$('quoteDialog').close();notify('Votre demande a été envoyée.');await loadRequests();location.hash='account'})};
+$('profileForm').onsubmit=e=>{e.preventDefault();run(e.submitter,async()=>{check(await db.from('profiles').update({name:$('profileName').value.trim()}).eq('id',user.id));notify('Profil enregistré.');await refreshSession()})};
+$('proForm').onsubmit=e=>{e.preventDefault();run(e.submitter,async()=>{const values={id:user.id,name:$('proName').value.trim(),category:$('proCategory').value,city:$('proCity').value.trim(),postcode:$('proPostcode').value.trim(),description:$('proDescription').value.trim()};const existing=check(await db.from('providers').select('id').eq('id',user.id).maybeSingle());if(existing){const {id,...fields}=values;check(await db.from('providers').update(fields).eq('id',id))}else{check(await db.from('providers').insert(values))}notify('Fiche enregistrée. Elle doit être validée avant publication.');await refreshSession()})};
+async function loadPro(){const p=check(await db.from('providers').select('*').eq('id',user.id).maybeSingle());$('approval').textContent=p?.approved?'Votre fiche est publiée. Toute modification nécessite une nouvelle validation.':'Votre fiche n’est pas publique : validation manuelle par le responsable après vérification.';if(p){$('proName').value=p.name;$('proCategory').value=p.category;$('proCity').value=p.city;$('proPostcode').value=p.postcode;$('proDescription').value=p.description}else{$('proForm').reset()}}
+async function transition(id,action,amount=null,message=null){check(await db.rpc('transition_request',{p_id:id,p_action:action,p_amount:amount,p_message:message}));notify('Demande mise à jour.');await loadRequests()}
+function actionButton(label,action,r){const b=node('button',label,'secondary');b.type='button';b.onclick=()=>{if(action==='accept'&&!confirm('Accepter cette proposition ? Aucun paiement ni réservation ferme n’est effectué.'))return;run(b,()=>transition(r.id,action))};return b}
+async function loadRequests(){
+ const target=$('requests');if(!user||!profile){target.replaceChildren();return}
+ const current=user.id;
+ const rows=check(await db.from('requests').select('*,providers(name)').order('created_at',{ascending:false}).limit(100));
+ if(user?.id!==current)return;
+ target.replaceChildren();if(!rows.length){empty(target,'Aucune demande pour le moment.');return}
+ for(const r of rows){
+  const card=node('article',undefined,'request');const who=profile.role==='pro'?'Demande client':r.providers?.name||'Professionnel';
+  card.append(node('span',labels[r.status]||r.status,'badge'),node('h3',who+' · '+r.city),node('div',new Date(r.created_at).toLocaleString('fr-FR'),'muted'),node('p',r.description));
+  if(r.quote_cents!=null){card.append(node('strong',new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(r.quote_cents/100)),node('p',r.quote_message||''))}
+  const actions=node('div',undefined,'actions');
+  if(profile.role==='client'&&r.status==='quoted')actions.append(actionButton('Accepter','accept',r),actionButton('Refuser','decline',r));
+  if(profile.role==='client'&&['pending','quoted'].includes(r.status))actions.append(actionButton('Annuler','cancel',r));
+  if(profile.role==='pro'&&r.status==='pending'){
+   const form=node('form',undefined,'form'),amount=node('input'),message=node('textarea'),la=node('label','Montant proposé (€ TTC)'),lm=node('label','Détail de votre proposition'),submit=node('button','Envoyer la proposition','primary');
+   amount.type='number';amount.min='0.01';amount.max='1000000';amount.step='0.01';amount.required=true;message.maxLength=1500;message.required=true;la.append(amount);lm.append(message);form.append(la,lm,submit);
+   form.onsubmit=e=>{e.preventDefault();run(submit,()=>transition(r.id,'quote',Math.round(Number(amount.value)*100),message.value.trim()))};card.append(form);actions.append(actionButton('Refuser la demande','decline',r))
+  }
+  card.append(actions);target.append(card)
+ }
+}
+async function refreshSession(){
+ const generation=++refreshToken;
+ const session=check(await db.auth.getSession()).session;
+ if(generation!==refreshToken)return;
+ user=session?.user||null;profile=null;if(!user&&$('quoteDialog').open){$('quoteDialog').close();selectedProvider=null;}
+ // Remove private UI immediately when session changes.
+ $('member').hidden=true;$('requests').replaceChildren();$('proForm').reset();$('guest').hidden=!!user||recovery;$('recovery').hidden=!recovery;$('signout').hidden=!user;$('accountLink').textContent=user?'Mon espace':'Connexion';
+ if(!user||recovery){$('accountSubtitle').textContent=recovery?'Choisissez un nouveau mot de passe.':'Connectez-vous pour envoyer ou recevoir des demandes.';await loadProviders();return}
+ const current=user.id;
+ const p=check(await db.from('profiles').select('id,role,name').eq('id',current).single());
+ if(generation!==refreshToken||user?.id!==current)return;profile=p;
+ $('member').hidden=false;$('accountSubtitle').textContent='Gérez votre profil et vos demandes.';$('memberName').textContent=p.name||'Bienvenue';$('memberRole').textContent=p.role==='pro'?'Professionnel':'Particulier';$('profileName').value=p.name;$('proSection').hidden=p.role!=='pro';$('requestsHeading').textContent=p.role==='pro'?'Demandes reçues':'Mes demandes';
+ if(p.role==='pro')await loadPro();await loadRequests();await loadProviders();
+}
+function legacyAnon(key){try{return JSON.parse(atob(key.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='anon'}catch{return false}}
+function validConfig(c){if(!c||typeof c.url!=='string'||typeof c.publishableKey!=='string')return false;try{const u=new URL(c.url);return u.protocol==='https:'&&u.hostname.endsWith('.supabase.co')&&(c.publishableKey.startsWith('sb_publishable_')||legacyAnon(c.publishableKey))}catch{return false}}
+try{const config=window.HELPNOW_CONFIG;if(validConfig(config)&&window.supabase){db=window.supabase.createClient(config.url,config.publishableKey);db.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){recovery=true;location.hash='account'}if(event==='SIGNED_OUT')recovery=false;setTimeout(()=>refreshSession().catch(e=>notify(errorText(e))),0)});refreshSession().catch(e=>notice(errorText(e)))}else{notice('Configuration requise : HelpNow V3 n’est pas encore relié à son projet Supabase. Aucun compte ou devis réel ne peut être créé pour le moment.');empty($('providers'),'Les professionnels apparaîtront après activation et validation de leur fiche.');for(const form of [$('authForm')])form.querySelectorAll('button,input,select').forEach(el=>el.disabled=true);$('loginTab').disabled=$('signupTab').disabled=true}}
+catch(e){notice('Impossible de démarrer la connexion à Supabase. Vérifiez la configuration.')}
+let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});$('install').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null}else notify('Depuis votre navigateur, ouvrez le menu puis choisissez Ajouter à l’écran d’accueil. Sur iPhone : Safari → Partager.')};
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
+
+},{once:true});
+</script></body></html>
